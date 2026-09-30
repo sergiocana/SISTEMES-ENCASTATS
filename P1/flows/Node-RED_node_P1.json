@@ -1,0 +1,113 @@
+[
+    {
+        "id": "c8d9c3ec57a99117",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2c894025a1c4b9d4",
+        "type": "inject",
+        "z": "c8d9c3ec57a99117",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "f933be772b2afe35"
+            ]
+        ]
+    },
+    {
+        "id": "f933be772b2afe35",
+        "type": "function",
+        "z": "c8d9c3ec57a99117",
+        "name": "Generar número aleatorio",
+        "func": "msg.payload = Math.random();\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 260,
+        "wires": [
+            [
+                "42bb10a8963074e4",
+                "c2f4c0128be48da5"
+            ]
+        ]
+    },
+    {
+        "id": "42bb10a8963074e4",
+        "type": "debug",
+        "z": "c8d9c3ec57a99117",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "c2f4c0128be48da5",
+        "type": "function",
+        "z": "c8d9c3ec57a99117",
+        "name": "Preparar registro",
+        "func": "msg.payload = new Date().toISOString() + \" | \" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 360,
+        "wires": [
+            [
+                "24b9e7f9480a3a08"
+            ]
+        ]
+    },
+    {
+        "id": "24b9e7f9480a3a08",
+        "type": "file",
+        "z": "c8d9c3ec57a99117",
+        "name": "Guardar datos",
+        "filename": "/home/sergiocana/.node-red/datos_aleatorios.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 860,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    }
+]
