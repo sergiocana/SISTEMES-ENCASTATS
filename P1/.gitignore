@@ -1,0 +1,7 @@
+.pio/
+.env
+*.env
+credentials.*
+secrets.*
+*.key
+*.pem
