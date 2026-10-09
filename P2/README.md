@@ -6,6 +6,10 @@ Pràctica de Sistemes Encastats centrada en el provisioning Wi-Fi mitjançant BL
 
 - `firmware/Codi_P2/`
   - Codi de l'ESP32.
+
+- `flows/`
+  - Flow de Node-RED utilitzat per implementar l'API REST i desar la telemetria en format JSONL.
+
 - `docs/`
   - Informe de la pràctica.
   - Estudi previ.
