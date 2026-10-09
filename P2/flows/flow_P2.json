@@ -1,0 +1,79 @@
+[
+    {
+        "id": "540570a05afcb5dd",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "07f4510b399605f9",
+        "type": "http in",
+        "z": "540570a05afcb5dd",
+        "name": "",
+        "url": "/api/telemetria",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "44567a02b960c461"
+            ]
+        ]
+    },
+    {
+        "id": "44567a02b960c461",
+        "type": "function",
+        "z": "540570a05afcb5dd",
+        "name": "function 1",
+        "func": "let data = msg.payload;\n\n\n// ==================================================\n// SI EL PAYLOAD LLEGA COMO TEXTO, INTENTAR CONVERTIRLO\n// ==================================================\n\nif (typeof data === \"string\") {\n\n    try {\n        data = JSON.parse(data);\n    }\n    catch (e) {\n\n        msg.statusCode = 400;\n\n        msg.payload = {\n            error: \"JSON invalid\"\n        };\n\n        return [null, msg];\n    }\n}\n\n\n// ==================================================\n// JSON INVÁLIDO\n// ==================================================\n\nif (\n    typeof data !== \"object\" ||\n    data === null\n) {\n\n    msg.statusCode = 400;\n\n    msg.payload = {\n        error: \"JSON invalid\"\n    };\n\n    return [null, msg];\n}\n\n\n// ==================================================\n// ERROR DHT22\n// ==================================================\n\nif (data.dht_error === true) {\n\n    // Copiamos el mensaje original para conservar\n    // la información interna de Node-RED\n    let msgFile =\n        RED.util.cloneMessage(msg);\n\n\n    // Lo que se guardará en el fichero\n    msgFile.payload =\n        JSON.stringify({\n            id: data.id,\n            error: \"Error llegint DHT22\",\n            rssi: data.rssi,\n            uptime: data.uptime\n        }) + \"\\n\";\n\n\n    // Respuesta HTTP al Atom\n    msg.statusCode = 503;\n\n    msg.payload = {\n        error: \"Error llegint DHT22\"\n    };\n\n\n    // Salida 1 -> File\n    // Salida 2 -> HTTP Response\n    return [\n        msgFile,\n        msg\n    ];\n}\n\n\n// ==================================================\n// CAMPOS OBLIGATORIOS\n// ==================================================\n\nlet camps = [\n    \"id\",\n    \"temperatura\",\n    \"humitat\",\n    \"rssi\",\n    \"uptime\"\n];\n\n\nfor (let camp of camps) {\n\n    if (\n        data[camp] === undefined\n    ) {\n\n        msg.statusCode = 422;\n\n        msg.payload = {\n            error: \"Falten camps\"\n        };\n\n        return [null, msg];\n    }\n}\n\n\n// ==================================================\n// VALIDAR TEMPERATURA\n// ==================================================\n\nif (\n    typeof data.temperatura !== \"number\" ||\n    data.temperatura < -40 ||\n    data.temperatura > 80\n) {\n\n    msg.statusCode = 400;\n\n    msg.payload = {\n        error: \"Temperatura fora de rang\"\n    };\n\n    return [null, msg];\n}\n\n\n// ==================================================\n// TELEMETRÍA CORRECTA\n// ==================================================\n\ndata.timestamp =\n    new Date().toISOString();\n\n\n// Copiamos msg para la salida del fichero\nlet msgFile =\n    RED.util.cloneMessage(msg);\n\n\n// Guardar en formato JSONL\nmsgFile.payload =\n    JSON.stringify(data) + \"\\n\";\n\n\n// ==================================================\n// RESPUESTA HTTP\n// ==================================================\n\nmsg.statusCode = 201;\n\nmsg.payload = {\n    resultat:\n        \"Telemetria desada correctament\"\n};\n\n\n// ==================================================\n// SALIDAS\n// ==================================================\n//\n// Salida 1 -> File\n// Salida 2 -> HTTP Response\n//\n\nreturn [\n    msgFile,\n    msg\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 260,
+        "wires": [
+            [
+                "14aba3c1c6ee07f4"
+            ],
+            [
+                "024d582a705f5d30"
+            ]
+        ]
+    },
+    {
+        "id": "14aba3c1c6ee07f4",
+        "type": "file",
+        "z": "540570a05afcb5dd",
+        "name": "",
+        "filename": "/home/sergiocana/dades/telemetria.jsonl",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 660,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "024d582a705f5d30",
+        "type": "http response",
+        "z": "540570a05afcb5dd",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 570,
+        "y": 320,
+        "wires": []
+    }
+]
