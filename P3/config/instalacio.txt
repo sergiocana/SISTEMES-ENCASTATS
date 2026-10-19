@@ -1,0 +1,10 @@
+# Instal·lar Mosquitto i els clients
+sudo apt update
+sudo apt install mosquitto mosquitto-clients
+
+# Activar l'arrencada automàtica i iniciar el servei
+sudo systemctl enable mosquitto
+sudo systemctl start mosquitto
+
+# Comprovar l'estat
+sudo systemctl status mosquitto --no-pager

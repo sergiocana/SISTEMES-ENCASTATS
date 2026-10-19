@@ -2,7 +2,7 @@
 
 Pràctica de Sistemes Encastats centrada en el provisioning Wi-Fi mitjançant BLE, persistència de credencials a NVS, restabliment de fàbrica, lectura del DHT22 i publicació de telemetria per REST a Node-RED.
 
-## Estructura
+Estructura
 
 - `firmware/Codi_P2/`
   - Codi de l'ESP32.
@@ -15,7 +15,7 @@ Pràctica de Sistemes Encastats centrada en el provisioning Wi-Fi mitjançant BL
   - Estudi previ.
   - Evidències i captures.
 
-## Funcionalitats principals
+Funcionalitats principals
 
 - Servidor GATT propi.
 - Provisioning Wi-Fi per BLE.
