@@ -5,12 +5,10 @@
 #include <PubSubClient.h>
 #include <time.h>
 #include <math.h>
-
 #include <BLEDevice.h>
 #include <BLEUtils.h>
 #include <BLEServer.h>
 #include <BLE2902.h>
-
 #include <M5Unified.h>
 #include <DHT.h>
 
@@ -36,7 +34,7 @@ const unsigned long DHT_INTERVAL = 2000;
 // MQTT
 // ==================================================
 
-const char* MQTT_HOST = "10.11.2.70";
+const char* MQTT_HOST = "10.11.3.126";
 const uint16_t MQTT_PORT = 1883;
 
 const char* MQTT_USER = "node01";
