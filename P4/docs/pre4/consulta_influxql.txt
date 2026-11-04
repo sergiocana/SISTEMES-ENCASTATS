@@ -1,0 +1,1 @@
+SELECT MEAN("temperatura") FROM "telemetria" WHERE time >= now() - 24h GROUP BY time(1h)
