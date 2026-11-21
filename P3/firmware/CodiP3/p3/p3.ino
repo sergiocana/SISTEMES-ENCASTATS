@@ -34,7 +34,7 @@ const unsigned long DHT_INTERVAL = 2000;
 // MQTT
 // ==================================================
 
-const char* MQTT_HOST = "10.11.3.126";
+const char* MQTT_HOST = "172.20.10.4";
 const uint16_t MQTT_PORT = 1883;
 
 const char* MQTT_USER = "node01";

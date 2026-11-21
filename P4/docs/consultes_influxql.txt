@@ -1,0 +1,23 @@
+P4 - Consultes InfluxQL (base de dades telemetria)
+Consulta 1: darreres lectures per dispositiu
+SELECT LAST("valor") FROM "caliente"."telemetria" GROUP BY "device_id", "magnitud";
+Temps observat anteriorment: 67 ms
+
+Consulta 2: mitjana horària de temperatura, últimes 24 hores
+SELECT MEAN("valor") AS "temperatura_mitjana" FROM "caliente"."telemetria" WHERE time >= now() - 24h AND "magnitud" = 'temp' GROUP BY time(1h), "device_id" fill(none);
+Temps observat anteriorment: 43 ms
+
+Consulta 3: màxim diari de temperatura, últims 7 dies (retenció freda)
+SELECT MAX("maxim") AS "temperatura_maxima" FROM "fria"."telemetria_horaria" WHERE time >= now() - 7d AND "magnitud" = 'temp' GROUP BY time(1d), "device_id" fill(none);
+Temps observat anteriorment: 42 ms
+
+Consulta 4: finestres de 10 minuts sense lectures
+SELECT COUNT("valor") AS "lectures" FROM "caliente"."telemetria" WHERE time >= now() - 24h AND "magnitud" = 'temp' GROUP BY time(10m), "device_id" fill(0);
+Temps observat anteriorment: 52 ms
+Nota: cal identificar els intervals amb recompte zero en el resultat.
+
+Consulta 5: resum estadístic de l'última hora
+SELECT MEAN("valor") AS "mitjana", MIN("valor") AS "minim", MAX("valor") AS "maxim" FROM "caliente"."telemetria" WHERE time >= now() - 1h GROUP BY "device_id", "magnitud";
+Temps observat anteriorment: 42 ms
+
+Nota: Els temps anteriors i els valors d'EXPLAIN provenen d'execucions en moments diferents. CACHED VALUES no és equivalent al recompte exacte de punts examinats.
