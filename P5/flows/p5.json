@@ -1,0 +1,519 @@
+[
+    {
+        "id": "8f44fe6538b263d7",
+        "type": "tab",
+        "label": "P5 - Telegram y Alarmas",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d24cccdfc6e5c74b",
+        "type": "telegram receiver",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "bot": "bc2b644f0c836433",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 370,
+        "y": 180,
+        "wires": [
+            [
+                "1e5a4491959aea39"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "1e5a4491959aea39",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Respuesta telegram",
+        "func": "\nconst chatId = msg.payload.chatId;\n\nglobal.set(\"telegramChatId\", chatId);\n\nconst comando = String(msg.payload.content || \"\")\n    .trim().toLowerCase();\n\nconst partes = comando.split(/\\s+/);\nconst accion = partes[0].split(\"@\")[0];\nconst deviceId = partes[1] || \"node01\";\n\nconst datos = global.get(\"telemetriaP5\") || {};\nconst nodo = datos[deviceId];\n\nlet respuesta = \"\";\n\nswitch (accion) {\n    case \"/start\":\n    case \"/ayuda\":\n        respuesta =\n            \"Sistema IoT - UVic\\n\\n\" +\n            \"Comandos disponibles:\\n\" +\n            \"/estado - Estado de los nodos\\n\" +\n            \"/temperatura node01 - Temperatura\\n\" +\n            \"/humedad node01 - Humedad\\n\" +\n            \"/ayuda - Mostrar comandos\\n\\n\" +\n            \"Puedes consultar node01 a node05.\";\n        break;\n\n    case \"/temperatura\":\n        respuesta = nodo && Number.isFinite(nodo.temp)\n            ? deviceId + \": \" + nodo.temp + \" °C\"\n            : \"No hay datos de temperatura para \" + deviceId;\n        break;\n\n    case \"/humedad\":\n        respuesta = nodo && Number.isFinite(nodo.hum)\n            ? deviceId + \": \" + nodo.hum + \" %\"\n            : \"No hay datos de humedad para \" + deviceId;\n        break;\n\n    case \"/estado\":\n        respuesta = \"Estado de los nodos:\\n\\n\";\n\n        for (const [id, info] of Object.entries(datos)) {\n            const segundos =\n                Math.floor((Date.now() - info.ultimaActualizacion) / 1000);\n\n            const estado = segundos < 60\n                ? \"Activo\"\n                : \"Sin datos recientes\";\n\n            respuesta += id + \": \" + estado +\n                \" (hace \" + segundos + \" s)\\n\";\n        }\n\n        if (Object.keys(datos).length === 0) {\n            respuesta = \"Todavia no hay telemetria disponible.\";\n        }\n        break;\n\n    default:\n        respuesta = \"Comando no reconocido. Escribe /ayuda.\";\n}\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: respuesta\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 280,
+        "wires": [
+            [
+                "4911aacb6d27933a"
+            ]
+        ]
+    },
+    {
+        "id": "4911aacb6d27933a",
+        "type": "telegram sender",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "bot": "bc2b644f0c836433",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1270,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6cb547cb92670c2e",
+        "type": "debug",
+        "z": "8f44fe6538b263d7",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1240,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "0d299c61806057f5",
+        "type": "mqtt in",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "topic": "uvic/se2627/sergiocana/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "0ff4c93b128c59c0",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 410,
+        "y": 420,
+        "wires": [
+            [
+                "6411298910101e77",
+                "a5575ca0ef02cc20",
+                "7c365a53e1cf80b4"
+            ]
+        ]
+    },
+    {
+        "id": "6411298910101e77",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Guardar telemetria",
+        "func": "\nconst partes = msg.topic.split(\"/\");\n\nif (partes.length !== 6) return null;\n\nconst deviceId = partes[3];\nconst magnitud = partes[5];\nconst valor = Number(msg.payload?.valor);\n\nif (!/^node\\d+$/.test(deviceId) ||\n    ![\"temp\", \"hum\"].includes(magnitud) ||\n    !Number.isFinite(valor)) {\n    return null;\n}\n\nconst datos = global.get(\"telemetriaP5\") || {};\n\nif (!datos[deviceId]) {\n    datos[deviceId] = {};\n}\n\ndatos[deviceId][magnitud] = valor;\ndatos[deviceId].ultimaActualizacion = Date.now();\n\nglobal.set(\"telemetriaP5\", datos);\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: deviceId + \" | \" + magnitud + \": \" + valor\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 440,
+        "wires": [
+            [
+                "4648a51cad87bed2"
+            ]
+        ]
+    },
+    {
+        "id": "4648a51cad87bed2",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Alarma temperatura",
+        "func": "\nconst partes = msg.topic.split(\"/\");\nconst deviceId = partes[3];\nconst magnitud = partes[5];\n\nif (magnitud !== \"temp\") return null;\n\nconst temperatura = Number(msg.payload?.valor);\nif (!Number.isFinite(temperatura)) return null;\n\nconst estados = context.get(\"alarmas\") || {};\nconst estadoAnterior = estados[deviceId] || \"normal\";\nnode.warn(\"Nodo: \" + deviceId);\nnode.warn(\"Estado anterior: \" + estadoAnterior);\nlet mensaje = null;\n\nif (temperatura >= 28 && estadoAnterior === \"normal\") {\n    estados[deviceId] = \"alarma\";\n\n    mensaje = \"ALERTA DE TEMPERATURA\\n\" +\n        \"Nodo: \" + deviceId + \"\\n\" +\n        \"Temperatura: \" + temperatura + \" °C\\n\" +\n        \"Umbral: 28 °C\";\n}\n\nelse if (temperatura <= 26 && estadoAnterior === \"alarma\") {\n    estados[deviceId] = \"normal\";\n\n    mensaje = \"TEMPERATURA NORMALIZADA\\n\" +\n        \"Nodo: \" + deviceId + \"\\n\" +\n        \"Temperatura: \" + temperatura + \" °C\";\n}\n\ncontext.set(\"alarmas\", estados);\n\nif (!mensaje) return null;\n\n// De momento, enviar a Debug para verificar\nmsg.payload = mensaje;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 560,
+        "wires": [
+            [
+                "451ee8e92e0e0dc5"
+            ]
+        ]
+    },
+    {
+        "id": "33fac988b78b78e5",
+        "type": "inject",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "uvic/se2627/sergiocana/node_test/telemetria/temp",
+        "payload": "{\"valor\":25}",
+        "payloadType": "json",
+        "x": 760,
+        "y": 620,
+        "wires": [
+            [
+                "4648a51cad87bed2"
+            ]
+        ]
+    },
+    {
+        "id": "0e419c95d826963a",
+        "type": "inject",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "uvic/se2627/sergiocana/node_test/telemetria/temp",
+        "payload": "{\"valor\":30}",
+        "payloadType": "json",
+        "x": 820,
+        "y": 700,
+        "wires": [
+            [
+                "4648a51cad87bed2"
+            ]
+        ]
+    },
+    {
+        "id": "451ee8e92e0e0dc5",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Notificar alarma Telegram",
+        "func": "\nconst chatId = global.get(\"telegramChatId\");\n\nif (!chatId) {\n    node.warn(\"No hay chatId registrado\");\n    return null;\n}\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: msg.payload\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1030,
+        "y": 400,
+        "wires": [
+            [
+                "4911aacb6d27933a"
+            ]
+        ]
+    },
+    {
+        "id": "6b372eae414945c6",
+        "type": "inject",
+        "z": "8f44fe6538b263d7",
+        "name": "Actualizar ESP32 OTA",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "uvic/se2627/sergiocana/node01/cmd/ota",
+        "payload": "2.0.0",
+        "payloadType": "str",
+        "x": 140,
+        "y": 600,
+        "wires": [
+            [
+                "6a9ed4292fa9c513"
+            ]
+        ]
+    },
+    {
+        "id": "6a9ed4292fa9c513",
+        "type": "mqtt out",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0ff4c93b128c59c0",
+        "x": 270,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "1ff5f15f374d1a4b",
+        "type": "http request",
+        "z": "8f44fe6538b263d7",
+        "name": "ThingsBoard node01",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://eu.thingsboard.cloud/api/v1/rQ08W0RC2cb5a0K2YT0Q/telemetry",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 940,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a5575ca0ef02cc20",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Telemetria Thingsboard",
+        "func": "\nconst partes = msg.topic.split(\"/\");\n\nif (partes.length !== 6) return null;\n\nconst deviceId = partes[3];\nconst magnitud = partes[5];\n\nif (deviceId !== \"node01\") return null;\nif (![\"temp\", \"hum\"].includes(magnitud)) return null;\n\nconst valor = Number(msg.payload?.valor);\nif (!Number.isFinite(valor)) return null;\n\n// Convertir al formato de ThingsBoard\nmsg.payload = {\n    [magnitud === \"temp\" ? \"temperature\" : \"humidity\"]: valor\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 800,
+        "wires": [
+            [
+                "1ff5f15f374d1a4b"
+            ]
+        ]
+    },
+    {
+        "id": "2340321df281a140",
+        "type": "inject",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "uvic/se2627/sergiocana/node_test/telemetria/temp",
+        "payload": "{\"temperature\":25}",
+        "payloadType": "json",
+        "x": 650,
+        "y": 940,
+        "wires": [
+            [
+                "1ff5f15f374d1a4b"
+            ]
+        ]
+    },
+    {
+        "id": "a09ec23a86bf94fe",
+        "type": "inject",
+        "z": "8f44fe6538b263d7",
+        "name": "Consultar estado ThingsBoard",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 470,
+        "y": 1040,
+        "wires": [
+            [
+                "350c397506bd0352"
+            ]
+        ]
+    },
+    {
+        "id": "350c397506bd0352",
+        "type": "http request",
+        "z": "8f44fe6538b263d7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://eu.thingsboard.cloud/api/v1/rQ08W0RC2cb5a0K2YT0Q/attributes?sharedKeys=transmissionEnabled",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 750,
+        "y": 1040,
+        "wires": [
+            [
+                "c69e65274ebd4b6c"
+            ]
+        ]
+    },
+    {
+        "id": "c69e65274ebd4b6c",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Control transmisión ESP32",
+        "func": "\nconst activo = msg.payload?.shared?.transmissionEnabled;\n\nif (typeof activo !== \"boolean\") {\n    return null;\n}\n\n// Evitar enviar órdenes repetidas cada 5 segundos\nconst anterior = context.get(\"estadoAnterior\");\n\nif (anterior === activo) {\n    return null;\n}\n\ncontext.set(\"estadoAnterior\", activo);\n\nmsg.topic = \"uvic/se2627/sergiocana/node01/cmd/transmissio\";\nmsg.payload = activo ? \"resume\" : \"pause\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 980,
+        "wires": [
+            [
+                "c75fa99b001e3370"
+            ]
+        ]
+    },
+    {
+        "id": "c75fa99b001e3370",
+        "type": "mqtt out",
+        "z": "8f44fe6538b263d7",
+        "name": "Control MQTT ESP32",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0ff4c93b128c59c0",
+        "x": 1240,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "7c365a53e1cf80b4",
+        "type": "function",
+        "z": "8f44fe6538b263d7",
+        "name": "Estado ESP32 Thingsboard",
+        "func": "const estado = String(msg.payload).trim();\n\nif (estado !== \"running\" && estado !== \"paused\") {\n    return null;\n}\n\nmsg.payload = {\n    transmissionStatus: estado\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 860,
+        "wires": [
+            [
+                "1ff5f15f374d1a4b",
+                "6cb547cb92670c2e"
+            ]
+        ]
+    },
+    {
+        "id": "bc2b644f0c836433",
+        "type": "telegram bot",
+        "botname": "uvic_iot_sergi_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "0ff4c93b128c59c0",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "87fec7f0ff61cb1d",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot": "19.0.5"
+        }
+    }
+]

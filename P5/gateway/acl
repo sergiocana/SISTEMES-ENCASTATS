@@ -1,0 +1,17 @@
+user node01
+topic write uvic/se2627/sergiocana/node01/telemetria/#
+topic write uvic/se2627/sergiocana/node01/status
+topic write uvic/se2627/sergiocana/node01/ack/#
+topic write uvic/se2627/sergiocana/node01/alarma/#
+topic write uvic/se2627/sergiocana/node01/transmissio
+topic read uvic/se2627/sergiocana/node01/config/#
+topic read uvic/se2627/sergiocana/node01/cmd/#
+
+user nodered
+topic read uvic/se2627/sergiocana/#
+topic write uvic/se2627/sergiocana/node01/config/#
+topic write uvic/se2627/sergiocana/node01/cmd/#
+topic write uvic/se2627/sergiocana/node02/telemetria/#
+topic write uvic/se2627/sergiocana/node03/telemetria/#
+topic write uvic/se2627/sergiocana/node04/telemetria/#
+topic write uvic/se2627/sergiocana/node05/telemetria/#
