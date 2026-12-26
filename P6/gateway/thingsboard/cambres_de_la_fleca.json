@@ -1,0 +1,1193 @@
+{
+  "title": "Cambres de la fleca",
+  "name": "Cambres de la fleca",
+  "image": "tb-image;/api/images/tenant/ai-dashboard-preview-30ec4e9b-a0cb-4ddd-86f3-2bddbf0a0f5b.svg",
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "",
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "timewindowMs": 21600000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 25000
+      }
+    },
+    "widgets": {
+      "0b82ef1d-c953-4a2b-b7d3-41ce361c4835": {
+        "id": "0b82ef1d-c953-4a2b-b7d3-41ce361c4835",
+        "type": "latest",
+        "typeFullFqn": "system.cards.entities_table",
+        "config": {
+          "title": "Estat de les cambres",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "name",
+                  "type": "entityField",
+                  "label": "Node",
+                  "color": "#2196f3",
+                  "settings": {
+                    "columnWidth": "90px"
+                  }
+                },
+                {
+                  "name": "nom",
+                  "type": "attribute",
+                  "label": "Nom",
+                  "color": "#4caf50",
+                  "settings": {
+                    "columnWidth": "150px"
+                  }
+                },
+                {
+                  "name": "ubicacio",
+                  "type": "attribute",
+                  "label": "Ubicació",
+                  "color": "#f44336",
+                  "settings": {
+                    "columnWidth": "130px"
+                  }
+                },
+                {
+                  "name": "producte",
+                  "type": "attribute",
+                  "label": "Producte",
+                  "color": "#ffc107",
+                  "settings": {
+                    "columnWidth": "150px"
+                  }
+                },
+                {
+                  "name": "t",
+                  "type": "timeseries",
+                  "label": "Temp.",
+                  "color": "#9c27b0",
+                  "settings": {
+                    "columnWidth": "90px",
+                    "tbAiAlign": "right"
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "h",
+                  "type": "timeseries",
+                  "label": "Humitat",
+                  "color": "#00bcd4",
+                  "settings": {
+                    "columnWidth": "90px",
+                    "tbAiAlign": "right"
+                  },
+                  "units": "%",
+                  "decimals": 1
+                },
+                {
+                  "name": "rosada",
+                  "type": "timeseries",
+                  "label": "Rosada",
+                  "color": "#ff9800",
+                  "settings": {
+                    "columnWidth": "90px",
+                    "tbAiAlign": "right"
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "marge_rosada",
+                  "type": "timeseries",
+                  "label": "Marge rosada",
+                  "color": "#3f51b5",
+                  "settings": {
+                    "useCellStyleFunction": true,
+                    "cellStyleFunction": "const v = parseFloat(value); if (!isNaN(v) && v < 1) { return { color: '#D12730', fontWeight: 600 }; } return {};",
+                    "columnWidth": "110px",
+                    "tbAiAlign": "right"
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "fora",
+                  "type": "timeseries",
+                  "label": "Fora ara",
+                  "color": "#3f51b5",
+                  "settings": {
+                    "defaultColumnVisibility": "hidden",
+                    "columnSelectionToDisplay": "disabled",
+                    "columnExportOption": "never",
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value == null || value === '') return '–'; const fora = value === 1 || value === '1' || Number(value) === 1; const c = fora ? '#D12730' : '#2E7D32'; return `<span style=\"padding:3px 9px;border-radius:6px;font-size:12px;font-weight:500;color:${c};background:color-mix(in srgb,${c} 14%,transparent);\">${fora ? 'Fora' : 'Dins'}</span>`;",
+                    "columnWidth": "95px"
+                  }
+                },
+                {
+                  "name": "alarma_nodered",
+                  "type": "attribute",
+                  "label": "Alarma Node-RED",
+                  "color": "#4caf50",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const txt = value != null ? String(value).trim() : ''; if (!txt) return '—'; const safe = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); const c = '#D12730'; return `<span style=\"padding:3px 9px;border-radius:6px;font-size:12px;font-weight:500;color:${c};background:color-mix(in srgb,${c} 14%,transparent);\">${safe}</span>`;",
+                    "columnWidth": "160px"
+                  }
+                },
+                {
+                  "name": "t_min_vigent",
+                  "type": "attribute",
+                  "label": "Límits",
+                  "color": "#3f51b5",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const tmin = value; const tmax = entity['t_max_vigent']; const hmin = entity['h_min_vigent']; const hmax = entity['h_max_vigent']; const ts = (tmin != null && tmax != null) ? (tmin + '–' + tmax + ' °C') : '–'; const hs = (hmin != null && hmax != null) ? (hmin + '–' + hmax + ' %') : '–'; return ts + ' / ' + hs;",
+                    "columnWidth": "160px"
+                  }
+                },
+                {
+                  "name": "estat",
+                  "type": "attribute",
+                  "label": "Estat",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const on = value === 'online'; const c = on ? '#2E7D32' : '#D12730'; return `<span style=\"padding:3px 9px;border-radius:6px;font-size:12px;font-weight:500;color:${c};background:color-mix(in srgb,${c} 14%,transparent);\">${value || '–'}</span>`;",
+                    "columnWidth": "100px"
+                  }
+                },
+                {
+                  "name": "transmissio",
+                  "type": "attribute",
+                  "label": "Transmissió",
+                  "color": "#4caf50",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const on = value === true || value === 'true'; const c = on ? '#2E7D32' : '#B26A00'; return `<span style=\"padding:3px 9px;border-radius:6px;font-size:12px;font-weight:500;color:${c};background:color-mix(in srgb,${c} 14%,transparent);\">${on ? 'Activa' : 'Pausada'}</span>`;",
+                    "columnWidth": "105px"
+                  }
+                },
+                {
+                  "name": "active",
+                  "type": "attribute",
+                  "label": "Connexió",
+                  "color": "#f44336",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const on = value === true || value === 'true'; const c = on ? '#2E7D32' : '#D12730'; return `<span style=\"padding:3px 9px;border-radius:6px;font-size:12px;font-weight:500;color:${c};background:color-mix(in srgb,${c} 14%,transparent);\">${on ? 'Connectat' : 'Sense dades'}</span>`;",
+                    "columnWidth": "105px"
+                  }
+                },
+                {
+                  "name": "lastActivityTime",
+                  "type": "attribute",
+                  "label": "Última activitat",
+                  "color": "#ffc107",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (!value) return '–'; const m = Math.round((Date.now() - Number(value)) / 60000); return m < 1 ? 'ara mateix' : m < 60 ? 'fa ' + m + ' min' : m < 1440 ? 'fa ' + Math.round(m / 60) + ' h' : 'fa ' + Math.round(m / 1440) + ' d';",
+                    "columnWidth": "130px"
+                  }
+                },
+                {
+                  "name": "t_max_vigent",
+                  "type": "attribute",
+                  "label": "t_max_vigent",
+                  "color": "#9c27b0",
+                  "settings": {
+                    "defaultColumnVisibility": "hidden",
+                    "columnSelectionToDisplay": "disabled",
+                    "columnExportOption": "never"
+                  }
+                },
+                {
+                  "name": "h_min_vigent",
+                  "type": "attribute",
+                  "label": "h_min_vigent",
+                  "color": "#00bcd4",
+                  "settings": {
+                    "defaultColumnVisibility": "hidden",
+                    "columnSelectionToDisplay": "disabled",
+                    "columnExportOption": "never"
+                  }
+                },
+                {
+                  "name": "h_max_vigent",
+                  "type": "attribute",
+                  "label": "h_max_vigent",
+                  "color": "#ff9800",
+                  "settings": {
+                    "defaultColumnVisibility": "hidden",
+                    "columnSelectionToDisplay": "disabled",
+                    "columnExportOption": "never"
+                  }
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "enableSearch": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "displayEntityName": false,
+            "displayEntityLabel": false,
+            "displayEntityType": false,
+            "useRowStyleFunction": true,
+            "rowStyleFunction": "const fora = entity['Fora ara'] === 1 || entity['Fora ara'] === '1'; const off = entity['active'] === false || entity['active'] === 'false' || entity['Estat'] === 'offline'; if (fora || off) { return { backgroundColor: 'rgba(209, 39, 48, 0.12)' }; } return {};",
+            "defaultSortOrder": "Node"
+          },
+          "actions": {
+            "rowClick": [
+              {
+                "id": "85a4fe41-5a27-4836-bffc-135bae041e78",
+                "name": "Open details",
+                "icon": "open_in_new",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "detall_de_cambra",
+                "setEntityId": true
+              }
+            ]
+          },
+          "widgetCss": "/* tb-ai-align:start */\n.mat-mdc-cell.mat-column-def4 { text-align: right; }\n.mat-mdc-header-cell.mat-column-def4 .mat-sort-header-container { flex-direction: row-reverse; }\n.mat-mdc-cell.mat-column-def5 { text-align: right; }\n.mat-mdc-header-cell.mat-column-def5 .mat-sort-header-container { flex-direction: row-reverse; }\n.mat-mdc-cell.mat-column-def6 { text-align: right; }\n.mat-mdc-header-cell.mat-column-def6 .mat-sort-header-container { flex-direction: row-reverse; }\n.mat-mdc-cell.mat-column-def7 { text-align: right; }\n.mat-mdc-header-cell.mat-column-def7 .mat-sort-header-container { flex-direction: row-reverse; }\n/* tb-ai-align:end */",
+          "enableDataExport": true
+        },
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "7fd95d26-4c35-4c03-864c-47790860f705": {
+        "id": "7fd95d26-4c35-4c03-864c-47790860f705",
+        "type": "alarm",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "config": {
+          "title": "Alarmes actives",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "alarmSource": {
+            "type": "entity",
+            "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Hora",
+                "color": "#2196f3",
+                "settings": {}
+              },
+              {
+                "name": "originator",
+                "type": "alarm",
+                "label": "Cambra",
+                "color": "#4caf50",
+                "settings": {}
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Alarma",
+                "color": "#f44336",
+                "settings": {}
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Gravetat",
+                "color": "#ffc107",
+                "settings": {}
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Estat",
+                "color": "#9c27b0",
+                "settings": {}
+              }
+            ]
+          },
+          "alarmFilterConfig": {
+            "searchPropagatedAlarms": true,
+            "statusList": [
+              "ACTIVE"
+            ]
+          },
+          "alarmsPollingInterval": 5,
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 1800000,
+              "timewindowMs": 604800000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  },
+                  "2592000000": {
+                    "defaultAggInterval": 7200000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "enableSelection": true
+          },
+          "actions": {
+            "rowClick": [
+              {
+                "id": "e383ec2f-9e78-4b6b-805b-4cf520a902b9",
+                "name": "Open originator",
+                "icon": "open_in_new",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "detall_de_cambra",
+                "setEntityId": true
+              }
+            ]
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "86400000",
+            "604800000",
+            "2592000000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          },
+          "datasources": []
+        },
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "fab00c70-41da-4505-94e9-2da36ce1d9c1": {
+        "id": "fab00c70-41da-4505-94e9-2da36ce1d9c1",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Temps fora de condicions — Avui (min)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "segons_fora",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "type": "bar"
+                  },
+                  "units": "min",
+                  "decimals": 1,
+                  "usePostProcessing": true,
+                  "postFuncBody": "return value != null ? +(value / 60).toFixed(1) : null;"
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 86400000
+            },
+            "aggregation": {
+              "type": "SUM",
+              "limit": 25000
+            },
+            "timezone": "Europe/Madrid"
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": true,
+              "showLatest": false
+            }
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true
+        },
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "2281510a-c1c1-42ed-bfff-f6b592eac41f": {
+        "id": "2281510a-c1c1-42ed-bfff-f6b592eac41f",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Temps fora de condicions — Aquesta setmana (min)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "segons_fora",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "type": "bar"
+                  },
+                  "units": "min",
+                  "decimals": 1,
+                  "usePostProcessing": true,
+                  "postFuncBody": "return value != null ? +(value / 60).toFixed(1) : null;"
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "quickInterval": "CURRENT_WEEK_ISO",
+              "interval": 604800000
+            },
+            "aggregation": {
+              "type": "SUM",
+              "limit": 25000
+            },
+            "timezone": "Europe/Madrid"
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": true,
+              "showLatest": false
+            }
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true
+        },
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "710adef6-9b0c-4965-a50c-5fdadeef82dd": {
+        "id": "710adef6-9b0c-4965-a50c-5fdadeef82dd",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Temperatura (últimes 6 h)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "t",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "lineSettings": {
+                      "smooth": true
+                    }
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 60000,
+              "timewindowMs": 21600000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "3600000": {
+                    "defaultAggInterval": 10000
+                  },
+                  "21600000": {
+                    "defaultAggInterval": 60000
+                  },
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": true,
+              "showMax": true,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            }
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "3600000",
+            "21600000",
+            "86400000",
+            "604800000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          }
+        },
+        "sizeX": 8,
+        "sizeY": 8
+      },
+      "73e86ec4-b518-4e5f-84fc-9fc9ea978ab5": {
+        "id": "73e86ec4-b518-4e5f-84fc-9fc9ea978ab5",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Humitat (últimes 6 h)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "h",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "lineSettings": {
+                      "smooth": true
+                    }
+                  },
+                  "units": "%",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 60000,
+              "timewindowMs": 21600000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "3600000": {
+                    "defaultAggInterval": 10000
+                  },
+                  "21600000": {
+                    "defaultAggInterval": 60000
+                  },
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": true,
+              "showMax": true,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            }
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "3600000",
+            "21600000",
+            "86400000",
+            "604800000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          }
+        },
+        "sizeX": 8,
+        "sizeY": 8
+      },
+      "a72225c9-6f5f-42e1-b472-832802c66253": {
+        "id": "a72225c9-6f5f-42e1-b472-832802c66253",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Marge sobre el punt de rosada (últimes 6 h)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+              "dataKeys": [
+                {
+                  "name": "marge_rosada",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#00897b",
+                  "settings": {
+                    "lineSettings": {
+                      "smooth": true
+                    }
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 60000,
+              "timewindowMs": 21600000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "3600000": {
+                    "defaultAggInterval": 10000
+                  },
+                  "21600000": {
+                    "defaultAggInterval": 60000
+                  },
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": true,
+              "showMax": true,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "thresholds": [
+              {
+                "type": "constant",
+                "value": 1,
+                "yAxisId": "default",
+                "lineColor": "#D12730",
+                "labelColor": "#FFFFFF",
+                "enableLabelBackground": true,
+                "labelBackground": "#D12730",
+                "lineType": "dashed",
+                "units": "°C",
+                "decimals": 0
+              }
+            ]
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "enableFullscreen": true,
+          "tbAiTimeRanges": [
+            "3600000",
+            "21600000",
+            "86400000",
+            "604800000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          }
+        },
+        "sizeX": 8,
+        "sizeY": 8
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Cambres de la fleca",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {},
+            "gridSettings": {
+              "layoutType": "html",
+              "htmlPageConfig": {
+                "settings": {
+                  "type": "ANGULAR",
+                  "html": "<div class=\"page\">\n  <header class=\"page__head\">\n    <div class=\"page__title-wrap\">\n      <h1 class=\"page__title\">Cambres de la fleca</h1>\n      <span class=\"page__subtitle\">Supervisió de fred i connectivitat</span>\n    </div>\n    <div class=\"kpis\">\n      <div class=\"kpi\">\n        <span class=\"kpi__label\">Total cambres</span>\n        <span class=\"kpi__value\">{{ totalChambers }}</span>\n      </div>\n      <div class=\"kpi\" [class.kpi--crit]=\"offlineChambers > 0\">\n        <span class=\"kpi__label\">Sense connexió</span>\n        <span class=\"kpi__value\">{{ offlineChambers }}</span>\n      </div>\n      <div class=\"kpi\">\n        <span class=\"kpi__label\">Període d'enviament</span>\n        <span class=\"kpi__value\">{{ periode }} s</span>\n      </div>\n    </div>\n  </header>\n\n  <section class=\"section\">\n    <h2 class=\"section__title\">Quina cambra està ara mateix fora de condicions?</h2>\n    <div class=\"grid-2\">\n      <div class=\"embed-box embed-box--table\">\n        <tb-dashboard-state [ctx]=\"ctx\" stateId=\"taula_de_cambres\" [syncParentStateParams]=\"true\"></tb-dashboard-state>\n      </div>\n      <div class=\"embed-box embed-box--table\">\n        <tb-dashboard-state [ctx]=\"ctx\" stateId=\"alarmes_actives\" [syncParentStateParams]=\"true\"></tb-dashboard-state>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"section\">\n    <h2 class=\"section__title\">Quant temps acumulat ha passat cada cambra fora de condicions avui i aquesta setmana?</h2>\n    <div class=\"grid-2\">\n      <div class=\"embed-box\">\n        <tb-dashboard-state [ctx]=\"ctx\" stateId=\"fora_avui\" [syncParentStateParams]=\"true\"></tb-dashboard-state>\n      </div>\n      <div class=\"embed-box\">\n        <tb-dashboard-state [ctx]=\"ctx\" stateId=\"fora_aquesta_setmana\" [syncParentStateParams]=\"true\"></tb-dashboard-state>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"section\">\n    <h2 class=\"section__title\">Alguna cambra ha deixat de reportar?</h2>\n    <div class=\"conn-grid\">\n      @for (c of chambers; track c.entityId) {\n        <button type=\"button\" class=\"conn-card\" [class.conn-card--offline]=\"c.isOffline\" (click)=\"openChamber(c)\">\n          <div class=\"conn-card__top\">\n            <span class=\"conn-card__name\">{{ c.name }}</span>\n            <span class=\"conn-card__badge\" [class.is-offline]=\"c.isOffline\" [class.is-online]=\"c.isOnline\">{{ c.statusLabel }}</span>\n          </div>\n          <div class=\"conn-card__meta\">\n            <span class=\"conn-card__time\" [attr.title]=\"c.fullDate\">Última activitat: {{ c.agoText }}</span>\n          </div>\n        </button>\n      } @empty {\n        <div class=\"empty-msg\">Sense cambres disponibles</div>\n      }\n    </div>\n  </section>\n\n  <section class=\"section\">\n    <h2 class=\"section__title\">Evolució de temperatura i humitat (últimes 6 h)<div class=\"tb-ai-shared-range tb-ai-shared-range--title\" data-tb-ai-time-range=\"gr_fics_6h\"></div></h2>\n    <div class=\"embed-box embed-box--chart\">\n      <tb-dashboard-state [ctx]=\"ctx\" stateId=\"gr_fics_6h\" [syncParentStateParams]=\"true\"></tb-dashboard-state>\n    </div>\n  </section>\n\n  <section class=\"section\">\n    <div class=\"ctrl-card\">\n      <div class=\"ctrl-card__head\">\n        <h2 class=\"ctrl-card__title\">Període d'enviament global</h2>\n        <span class=\"ctrl-card__desc\">Ajusta l'interval d'enviament de totes les cambres (2 a 60 s)</span>\n      </div>\n      <div class=\"ctrl-card__body\">\n        <input type=\"range\" class=\"ctrl-card__slider\" min=\"2\" max=\"60\" step=\"1\" [value]=\"periode\" (input)=\"onPeriodeInput($any($event.target).value)\">\n        <div class=\"ctrl-card__input-wrap\">\n          <input type=\"number\" class=\"ctrl-card__number\" min=\"2\" max=\"60\" step=\"1\" [value]=\"periode\" (input)=\"onPeriodeInput($any($event.target).value)\">\n          <span class=\"ctrl-card__unit\">s</span>\n        </div>\n        <button type=\"button\" class=\"btn btn--primary\" [disabled]=\"rpcBusy\" (click)=\"askConfirm()\">Aplicar període</button>\n      </div>\n      @if (rpcReply) {\n        <div class=\"ctrl-card__reply-wrap\">\n          <span class=\"rpc-chip\" [class.rpc-chip--ok]=\"!rpcError\" [class.rpc-chip--err]=\"rpcError\">{{ rpcReply }}</span>\n        </div>\n      }\n    </div>\n  </section>\n\n  <section class=\"section\">\n    <div class=\"ctrl-card\">\n      <div class=\"ctrl-card__head\">\n        <h2 class=\"ctrl-card__title\">Control per cambra</h2>\n        <span class=\"ctrl-card__desc\">Gestió individual de transmissió i producte</span>\n      </div>\n      <div class=\"chamber-ctrl-list\">\n        @for (c of controlChambers; track c.entityId) {\n          <div class=\"chamber-ctrl-row\">\n            <div class=\"chamber-ctrl-row__main\">\n              <div class=\"chamber-ctrl-row__info\">\n                <span class=\"chamber-ctrl-row__name\">{{ c.displayName }}</span>\n                <span class=\"chamber-ctrl-row__node\">{{ c.name }}</span>\n              </div>\n\n              <div class=\"chamber-ctrl-row__controls\">\n                <label class=\"toggle-wrap\">\n                  <input type=\"checkbox\" class=\"toggle-input\" [checked]=\"c.transmissio\" [disabled]=\"c.busy\" (change)=\"toggleTransmissio(c, $any($event.target).checked)\">\n                  <span class=\"toggle-track\"><span class=\"toggle-thumb\"></span></span>\n                  <span class=\"toggle-label\">Transmissió</span>\n                </label>\n\n                <div class=\"product-wrap\">\n                  <label class=\"product-label\">Producte</label>\n                  <select class=\"product-select\" [value]=\"c.selectedProducte\" [disabled]=\"c.busy\" (change)=\"onProducteSelect(c, $any($event.target).value)\">\n                    @for (opt of producteOptions; track opt) {\n                      <option [value]=\"opt\" [selected]=\"c.selectedProducte === opt\">{{ opt }}</option>\n                    }\n                  </select>\n                  <button type=\"button\" class=\"btn btn--primary btn--sm\" [disabled]=\"c.busy\" (click)=\"applyProducte(c)\">Aplicar producte</button>\n                </div>\n              </div>\n\n              @if (c.replyText) {\n                <div class=\"chamber-ctrl-row__reply\">\n                  <span class=\"rpc-chip\" [class.rpc-chip--ok]=\"c.replyOk\" [class.rpc-chip--err]=\"!c.replyOk\">{{ c.replyText }}</span>\n                </div>\n              }\n            </div>\n            <div class=\"chamber-ctrl-row__limits\">{{ c.limitsText }}</div>\n          </div>\n        } @empty {\n          <div class=\"empty-msg\">Sense cambres controlables disponibles</div>\n        }\n      </div>\n    </div>\n  </section>\n\n  @if (confirmOpen) {\n    <div class=\"modal-backdrop\">\n      <div class=\"modal\">\n        <h3 class=\"modal__title\">Confirmar canvi de període</h3>\n        <p class=\"modal__text\">Vols aplicar un període d'enviament de {{ periode }} segons a totes les cambres?</p>\n        <div class=\"modal__actions\">\n          <button type=\"button\" class=\"btn btn--ghost\" (click)=\"cancelConfirm()\">Cancel·lar</button>\n          <button type=\"button\" class=\"btn btn--primary\" (click)=\"sendPeriode()\">Confirmar</button>\n        </div>\n      </div>\n    </div>\n  }\n</div>",
+                  "css": "/* tb-ai-palette */ .page { --canvas: var(--tb-ai-canvas, #F7F8FA); --surface: var(--tb-ai-surface, #FFFFFF); --text: var(--tb-ai-text, rgba(0,0,0,0.87)); --text-secondary: var(--tb-ai-text-secondary, rgba(0,0,0,0.54)); --border: var(--tb-ai-border, rgba(0,0,0,0.12)); --primary: var(--tb-ai-primary, var(--tb-primary-500, #00695C)); --on-primary: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)); --accent: var(--tb-ai-accent, var(--tb-accent-500, #FF5722)); }\n.page {\n  --tb-ai-font: 'Inter',Roboto,sans-serif;\n  --tb-ai-card-border: 1px solid var(--border);\n  --tb-ai-card-radius: 8px;\n  --tb-ai-card-shadow: none;\n  --tb-ai-card-padding: 16px;\n  --tb-ai-card-title-size: 15px;\n  --tb-ai-card-title-weight: 600;\n  --tb-ai-card-title-color: var(--text);\n  --tb-ai-card-title-line-height: 20px;\n  --tb-ai-table-header-size: 12px;\n  --tb-ai-table-header-weight: 600;\n  --tb-ai-table-header-color: var(--text-secondary);\n  --tb-ai-table-header-transform: uppercase;\n  --tb-ai-table-header-letter-spacing: 0.04em;\n  --tb-ai-table-cell-size: 13px;\n  --tb-ai-table-cell-weight: 400;\n  --tb-ai-table-cell-color: var(--text);\n  --tb-ai-table-divider-color: var(--border);\n  container: page / inline-size;\n  height: 100%;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n  padding: 20px;\n  background: var(--canvas);\n  color: var(--text);\n  font-family: var(--tb-ai-font);\n  overflow-y: auto;\n}\n\n.page__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n}\n\n.page__title-wrap {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.page__title {\n  margin: 0;\n  font-size: 22px;\n  font-weight: 700;\n  color: var(--text);\n}\n\n.page__subtitle {\n  font-size: 13px;\n  color: var(--text-secondary);\n}\n\n.kpis {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.kpi {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 130px;\n  padding: 12px 16px;\n  background: var(--surface);\n  border: var(--tb-ai-card-border);\n  border-radius: var(--tb-ai-card-radius);\n}\n\n.kpi--crit {\n  border-color: #D12730;\n  background: color-mix(in srgb,#D12730 8%,var(--surface));\n}\n\n.kpi__label {\n  font-size: 11px;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--text-secondary);\n}\n\n.kpi__value {\n  font-size: 22px;\n  font-weight: 700;\n  color: var(--text);\n  font-variant-numeric: tabular-nums;\n}\n\n.section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.section__title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(2,minmax(0,1fr));\n  gap: 16px;\n}\n\n.embed-box {\n  height: 380px;\n}\n\n.embed-box--table {\n  height: 420px;\n}\n\n.embed-box--chart {\n  height: 440px;\n}\n\n.embed-box tb-dashboard-state {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.conn-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));\n  gap: 12px;\n}\n\n.conn-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 14px 16px;\n  text-align: left;\n  background: var(--surface);\n  border: var(--tb-ai-card-border);\n  border-radius: var(--tb-ai-card-radius);\n  cursor: pointer;\n  transition: border-color 0.15s,background 0.15s;\n}\n\n.conn-card:hover {\n  border-color: var(--primary);\n}\n\n.conn-card--offline {\n  border-color: #D12730;\n  background: color-mix(in srgb,#D12730 8%,var(--surface));\n}\n\n.conn-card__top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px; flex-wrap: wrap;\n}\n\n.conn-card__name {\n  font-size: 15px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.conn-card__badge {\n  padding: 2px 8px;\n  border-radius: 999px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--text-secondary);\n  background: color-mix(in srgb,var(--text) 10%,transparent); white-space: nowrap; flex: none;\n}\n\n.conn-card__badge.is-online {\n  color: #2E7D32;\n  background: color-mix(in srgb,#2E7D32 15%,transparent);\n}\n\n.conn-card__badge.is-offline {\n  color: #FFFFFF;\n  background: #D12730;\n}\n\n.conn-card__time {\n  font-size: 12px;\n  color: var(--text-secondary);\n}\n\n.empty-msg {\n  font-size: 13px;\n  color: var(--text-secondary);\n  padding: 12px;\n}\n\n.ctrl-card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: 16px;\n  background: var(--surface);\n  border: var(--tb-ai-card-border);\n  border-radius: var(--tb-ai-card-radius);\n}\n\n.ctrl-card__head {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.ctrl-card__title {\n  margin: 0;\n  font-size: 15px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.ctrl-card__desc {\n  font-size: 12px;\n  color: var(--text-secondary);\n}\n\n.ctrl-card__body {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n}\n\n.ctrl-card__slider {\n  flex: 1;\n  min-width: 180px;\n  accent-color: var(--primary);\n}\n\n.ctrl-card__input-wrap {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px 8px;\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  background: var(--canvas);\n}\n\n.ctrl-card__number {\n  width: 52px;\n  border: none;\n  background: transparent;\n  color: var(--text);\n  font-size: 14px;\n  font-weight: 600;\n  outline: none;\n}\n\n.ctrl-card__unit {\n  font-size: 12px;\n  color: var(--text-secondary);\n}\n\n.ctrl-card__reply {\n  font-size: 13px;\n  padding: 8px 12px;\n  border-radius: 6px;\n  background: color-mix(in srgb,#2E7D32 12%,transparent);\n  color: #2E7D32;\n}\n\n.ctrl-card__reply.is-error {\n  background: color-mix(in srgb,#D12730 12%,transparent);\n  color: #D12730;\n}\n\n.btn {\n  padding: 8px 16px;\n  border-radius: 6px;\n  font-size: 13px;\n  font-weight: 600;\n  cursor: pointer;\n  border: 1px solid transparent;\n}\n\n.btn:disabled {\n  opacity: 0.6;\n  cursor: default;\n}\n\n.btn--primary {\n  background: var(--primary);\n  color: var(--on-primary);\n}\n\n.btn--ghost {\n  background: transparent;\n  color: var(--text);\n  border-color: var(--border);\n}\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,0.45);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  z-index: 1000;\n}\n\n.modal {\n  width: 100%;\n  max-width: 380px;\n  padding: 20px;\n  background: var(--surface);\n  border: var(--tb-ai-card-border);\n  border-radius: var(--tb-ai-card-radius);\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.modal__title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.modal__text {\n  margin: 0;\n  font-size: 13px;\n  color: var(--text-secondary);\n}\n\n.modal__actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n\n.ctrl-card__reply-wrap{display:flex;align-items:center}.rpc-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600}.rpc-chip--ok{color:#2E7D32;background:color-mix(in srgb,#2E7D32 14%,transparent)}.rpc-chip--err{color:#D12730;background:color-mix(in srgb,#D12730 14%,transparent)}.chamber-ctrl-list{display:flex;flex-direction:column;gap:10px}.chamber-ctrl-row{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--canvas)}.chamber-ctrl-row__main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.chamber-ctrl-row__limits{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}.chamber-ctrl-row__info{display:flex;align-items:baseline;gap:8px;min-width:170px}.chamber-ctrl-row__name{font-size:14px;font-weight:600;color:var(--text)}.chamber-ctrl-row__node{font-size:12px;color:var(--text-secondary)}.chamber-ctrl-row__controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px;flex:1}.toggle-wrap{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.toggle-input{position:absolute;opacity:0;width:0;height:0}.toggle-track{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border);transition:background 0.15s; white-space: nowrap; flex: none;}.toggle-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;transition:transform 0.15s; white-space: nowrap; flex: none;}.toggle-input:checked+.toggle-track{background:var(--primary)}.toggle-input:checked+.toggle-track .toggle-thumb{transform:translateX(16px)}.toggle-label{font-size:13px;font-weight:500;color:var(--text)}.product-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.product-label{font-size:12px;color:var(--text-secondary)}.product-select{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:13px}.btn--sm{padding:6px 12px;font-size:12px}.btn--danger{background:#D12730;color:#FFFFFF}.chamber-ctrl-row__reply{display:flex;align-items:center}@container page (max-width: 900px){.grid-2{grid-template-columns:1fr}}\n\n/* tb-ai-shared-range */\n:has(> .tb-ai-shared-range--title) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }\n.tb-ai-shared-range--title { margin-left: auto; }\n:has(> .tb-ai-shared-range--embed) { display: flex; flex-direction: column; }\n.tb-ai-shared-range--embed { align-self: flex-end; flex: none; margin-bottom: 8px; }\n:has(> .tb-ai-shared-range--embed) > tb-dashboard-state { flex: 1 1 auto; min-height: 0; height: auto; }\n\n/* tb-ai-whole-sections */\n.page > * { flex-shrink: 0; }\n\n/* tb-ai-heading-lines */\n.page__title { line-height: 1.2; }\n.section__title { line-height: 1.2; }\n.ctrl-card__title { line-height: 1.2; }\n.modal__title { line-height: 1.2; }\n\n/* tb-ai-responsive */\n@media (max-width: 1279px) {\n  .embed-box:has(> tb-dashboard-state[stateid=\"gr_fics_6h\"]) { height: 1450px; min-height: 1450px; }\n}\n@media (max-width: 959px) {\n  .embed-box:has(> tb-dashboard-state[stateid=\"taula_de_cambres\"]) { height: 570px; min-height: 570px; }\n  .embed-box:has(> tb-dashboard-state[stateid=\"alarmes_actives\"]) { height: 570px; min-height: 570px; }\n  .embed-box:has(> tb-dashboard-state[stateid=\"fora_avui\"]) { height: 490px; min-height: 490px; }\n  .embed-box:has(> tb-dashboard-state[stateid=\"fora_aquesta_setmana\"]) { height: 490px; min-height: 490px; }\n}",
+                  "js": "(function tbAiTimeRanges(ctx) {\n  var api = window.tbAiTimeRanges;\n  if (!api || api.version !== 8) {\n    if (api) { api.sync = api.schedule = function () {}; }\n    api = window.tbAiTimeRanges = { version: 8, contexts: [], watchers: [], timer: null };\n    var MAX_BUCKETS = 500;\n    var style = document.createElement('style');\n    style.textContent = [\n      '.tb-ai-range { display: inline-flex; align-items: center; flex: none; gap: 2px; padding: 3px; border-radius: 10px;',\n      '  max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: thin;',\n      '  text-transform: none; letter-spacing: normal;',\n      '  background: color-mix(in srgb, var(--tb-ai-text, rgba(0, 0, 0, 0.87)) 6%, transparent); }',\n      '.tb-ai-range__btn { min-width: 40px; padding: 3px 10px; border: none; border-radius: 7px; background: transparent;',\n      '  color: var(--tb-ai-text-secondary, rgba(0, 0, 0, 0.54)); font: inherit; font-size: 12px; font-weight: 500;',\n      '  line-height: 18px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }',\n      '.tb-ai-range__btn:hover { color: var(--tb-ai-text, rgba(0, 0, 0, 0.87)); }',\n      '.tb-ai-range__btn--active, .tb-ai-range__btn--active:hover { background: var(--tb-ai-primary, var(--tb-primary-500, #00695C));',\n      '  color: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)); }',\n      '.tb-ai-range > * { flex: none; }',\n      '.tb-ai-range--widget { margin-top: 6px; }',\n      '.tb-widget-title:has(.tb-ai-range--widget) { min-width: 0 !important; max-height: none !important; overflow: visible !important; }',\n      '.tb-ai-range__custom { display: inline-flex; align-items: center; min-width: 0; }',\n      '.tb-ai-range__custom .tb-timewindow { display: inline-flex !important; align-items: center; gap: 4px; margin: 0 !important;',\n      '  padding: 3px 10px !important; border-radius: 7px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;',\n      '  color: var(--tb-ai-text-secondary, rgba(0, 0, 0, 0.54)) !important; font-size: 12px !important; font-weight: 500 !important;',\n      '  line-height: 18px !important; }',\n      '.tb-ai-range__custom .tb-timewindow:hover { color: var(--tb-ai-text, rgba(0, 0, 0, 0.87)) !important; }',\n      '.tb-ai-range__custom tb-icon { font-size: 16px !important; width: 16px !important; height: 16px !important;',\n      '  min-width: 16px; line-height: 16px !important; color: inherit !important; }',\n      '.tb-ai-range__custom .tb-timewindow-label { font: inherit !important; color: inherit !important; max-width: 220px;',\n      '  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',\n      '.tb-ai-range__custom:not(.tb-ai-range__custom--active) .tb-timewindow-label { display: none !important; }',\n      '.tb-ai-range__custom:not(.tb-ai-range__custom--active) .tb-timewindow::after { content: \"Custom\"; }',\n      '.tb-ai-range__custom--active .tb-timewindow, .tb-ai-range__custom--active .tb-timewindow:hover {',\n      '  background: var(--tb-ai-primary, var(--tb-primary-500, #00695C));',\n      '  color: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)) !important; }',\n      '[data-tb-ai-time-range]:empty, [data-tb-ai-time-range-own]:empty { display: none; }',\n      '*:has(> [data-tb-ai-time-range]:not(:empty)) { flex-wrap: wrap !important; row-gap: 8px; overflow-x: visible !important; }',\n      '*:has(> [data-tb-ai-time-range]:not(:empty)) > :not([data-tb-ai-time-range]) { min-width: 0; max-width: 100%;',\n      '  overflow-x: auto; scrollbar-width: thin; }'\n    ].join('\\n');\n    document.head.appendChild(style);\n    var QUICK = {\n      CURRENT_HOUR: ['This hour', 1], CURRENT_DAY: ['Today', 24], CURRENT_DAY_SO_FAR: ['Today', 24],\n      YESTERDAY: ['Yesterday', 24], DAY_BEFORE_YESTERDAY: ['Day before', 24], THIS_DAY_LAST_WEEK: ['Day last week', 24],\n      CURRENT_WEEK: ['This week', 168], CURRENT_WEEK_ISO: ['This week', 168],\n      CURRENT_WEEK_SO_FAR: ['Week to date', 168], CURRENT_WEEK_ISO_SO_FAR: ['Week to date', 168],\n      PREVIOUS_WEEK: ['Last week', 168], PREVIOUS_WEEK_ISO: ['Last week', 168],\n      CURRENT_MONTH: ['This month', 744], CURRENT_MONTH_SO_FAR: ['Month to date', 744], PREVIOUS_MONTH: ['Last month', 744],\n      CURRENT_QUARTER: ['This quarter', 2208], CURRENT_QUARTER_SO_FAR: ['Quarter to date', 2208], PREVIOUS_QUARTER: ['Last quarter', 2208],\n      CURRENT_HALF_YEAR: ['This half-year', 4392], CURRENT_HALF_YEAR_SO_FAR: ['Half-year to date', 4392], PREVIOUS_HALF_YEAR: ['Last half-year', 4392],\n      CURRENT_YEAR: ['This year', 8760], CURRENT_YEAR_SO_FAR: ['Year to date', 8760], PREVIOUS_YEAR: ['Last year', 8760]\n    };\n    var label = function (key) {\n      if (QUICK[key]) { return QUICK[key][0]; }\n      var ms = Number(key);\n      var minute = 60000, hour = 3600000, day = 86400000, year = 365 * day;\n      if (ms % year === 0) { return (ms / year) + 'y'; }\n      if (ms % day === 0 && ms > day) { return (ms / day) + 'd'; }\n      if (ms % hour === 0) { return (ms / hour) + 'h'; }\n      return Math.max(1, Math.round(ms / minute)) + 'm';\n    };\n    var spanMs = function (key) {\n      return QUICK[key] ? QUICK[key][1] * 3600000 : Number(key);\n    };\n    var order = function (a, b) {\n      var quickA = QUICK[a] ? 1 : 0, quickB = QUICK[b] ? 1 : 0;\n      if (quickA !== quickB) { return quickA - quickB; }\n      if (spanMs(a) !== spanMs(b)) { return spanMs(a) - spanMs(b); }\n      var pastA = quickA && a.indexOf('CURRENT_') !== 0 ? 1 : 0, pastB = quickB && b.indexOf('CURRENT_') !== 0 ? 1 : 0;\n      return pastA - pastB || (a < b ? -1 : a > b ? 1 : 0);\n    };\n    var rootView = function () {\n      for (var i = api.contexts.length - 1; i >= 0; i--) {\n        var context = api.contexts[i];\n        var ref = context.changeDetectorValue || context.containerChangeDetectorValue;\n        if (ref && ref._lView) { return ref._lView; }\n      }\n      return null;\n    };\n    var widgets = function () {\n      var found = [];\n      var seen = new Set();\n      var stack = [rootView()];\n      while (stack.length) {\n        var node = stack.pop();\n        if (!Array.isArray(node) || seen.has(node)) { continue; }\n        seen.add(node);\n        for (var i = 0; i < node.length; i++) {\n          var item = node[i];\n          if (Array.isArray(item)) {\n            stack.push(item);\n          } else if (item && typeof item.onTimewindowChanged === 'function' && item.widget && item.widgetContext\n              && item.elementRef && found.indexOf(item) < 0) {\n            found.push(item);\n          }\n        }\n      }\n      return found;\n    };\n    var ranges = function (widget) {\n      var config = widget.widget.config || {};\n      var tw = config.useDashboardTimewindow === false && config.timewindow;\n      if (!tw) { return null; }\n      var realtime = (tw.realtime && tw.realtime.advancedParams) || {};\n      var history = (tw.history && tw.history.advancedParams) || {};\n      var options = [];\n      var add = function (key) {\n        key = String(key);\n        if ((QUICK[key] || Number(key) > 0) && options.indexOf(key) < 0) { options.push(key); }\n      };\n      if (Array.isArray(config.tbAiTimeRanges) && config.tbAiTimeRanges.length) {\n        config.tbAiTimeRanges.forEach(add);\n      } else {\n        (realtime.allowedLastIntervals || []).forEach(add);\n        (realtime.allowedQuickIntervals || []).concat(history.allowedQuickIntervals || []).forEach(add);\n      }\n      options.sort(order);\n      return options.length > 1 ? options : null;\n    };\n    var current = function (widget) {\n      var tw = widget.widget.config.timewindow || {};\n      if (tw.selectedTab === 1) {\n        var history = tw.history || {};\n        return history.historyType === 2 ? history.quickInterval : 'custom';\n      }\n      var realtime = tw.realtime || {};\n      if (realtime.realtimeType === 1) { return realtime.quickInterval; }\n      return realtime.realtimeType === 0 || realtime.realtimeType === undefined ? String(realtime.timewindowMs) : 'custom';\n    };\n    var bucket = function (window, key, configName) {\n      var params = window.advancedParams || {};\n      var agg = params[configName] && params[configName][key];\n      return Math.max((agg && agg.defaultAggInterval) || 1000, Math.ceil(spanMs(key) / MAX_BUCKETS));\n    };\n    var clone = function (value) {\n      return value === undefined ? undefined : JSON.parse(JSON.stringify(value));\n    };\n    var remember = function (widget) {\n      if (!widget.tbAiOwn) {\n        var own = widget.widget.config.timewindow || {};\n        widget.tbAiOwn = { aggregation: clone(own.aggregation), window: clone(own.realtime), history: clone(own.history) };\n      }\n    };\n    var spanOf = function (tw) {\n      if (tw.selectedTab === 1) {\n        var history = tw.history || {};\n        if (history.historyType === 2) { return spanMs(history.quickInterval); }\n        if (history.historyType === 1 && history.fixedTimewindow) {\n          return history.fixedTimewindow.endTimeMs - history.fixedTimewindow.startTimeMs;\n        }\n        return history.timewindowMs || 0;\n      }\n      var realtime = tw.realtime || {};\n      return realtime.realtimeType === 1 ? spanMs(realtime.quickInterval) : realtime.timewindowMs || 0;\n    };\n    var ownParams = function (widget, tw) {\n      [['realtime', widget.tbAiOwn.window], ['history', widget.tbAiOwn.history]].forEach(function (pair) {\n        if (pair[1] && pair[1].advancedParams) {\n          tw[pair[0]] = Object.assign({}, tw[pair[0]], { advancedParams: clone(pair[1].advancedParams) });\n        }\n      });\n    };\n    var customBucket = function (widget, tw) {\n      var span = spanOf(tw);\n      var config = (((widget.tbAiOwn.window || {}).advancedParams) || {}).lastAggIntervalsConfig || {};\n      var keys = Object.keys(config).map(Number).filter(function (ms) { return ms > 0; }).sort(function (a, b) { return a - b; });\n      var preset = keys.filter(function (ms) { return ms >= span; })[0] || keys[keys.length - 1];\n      var bucket = preset ? config[String(preset)].defaultAggInterval : 0;\n      return Math.max(Math.min(bucket || 0, Math.floor(span / 2)), Math.ceil(span / MAX_BUCKETS), 1000);\n    };\n    var apply = function (widget, key) {\n      remember(widget);\n      var tw = JSON.parse(JSON.stringify(widget.widget.config.timewindow || {}));\n      if (widget.tbAiOwn.aggregation) { tw.aggregation = clone(widget.tbAiOwn.aggregation); }\n      ownParams(widget, tw);\n      if (!QUICK[key]) {\n        tw.selectedTab = 0;\n        tw.realtime = Object.assign({}, tw.realtime, { realtimeType: 0, timewindowMs: Number(key) });\n        tw.realtime.interval = bucket(tw.realtime, key, 'lastAggIntervalsConfig');\n      } else if (key.indexOf('CURRENT_') === 0) {\n        tw.selectedTab = 0;\n        tw.realtime = Object.assign({}, tw.realtime, { realtimeType: 1, quickInterval: key });\n        tw.realtime.interval = bucket(tw.realtime, key, 'quickAggIntervalsConfig');\n      } else {\n        tw.selectedTab = 1;\n        tw.history = Object.assign({}, tw.history, { historyType: 2, quickInterval: key });\n        tw.history.interval = bucket(tw.history, key, 'quickAggIntervalsConfig');\n      }\n      widget.widget.config.timewindow = tw;\n      widget.onTimewindowChanged(tw);\n    };\n    var anchorOf = function (widget) {\n      if (widget.tbAiAnchor && widget.tbAiAnchor.isConnected) { return widget.tbAiAnchor; }\n      var element = widget.elementRef.nativeElement;\n      var container = element.closest('tb-widget-container') || element.parentElement;\n      widget.tbAiAnchor = container && container.querySelector('tb-timewindow');\n      return widget.tbAiAnchor;\n    };\n    var hide = function (anchor) {\n      var control = anchor.parentElement;\n      if (control && control.classList.contains('tb-ai-range')) {\n        control.insertAdjacentElement('beforebegin', anchor);\n        if (control.classList.contains('tb-ai-range--widget')) { control.remove(); }\n      }\n      anchor.classList.remove('tb-ai-range__custom', 'tb-ai-range__custom--active');\n      anchor.style.display = 'none';\n    };\n    var render = function (control, targets, options, anchor) {\n      control.tbAiRangeWidgets = targets;\n      var active = current(targets[0]);\n      var custom = options.indexOf(active) < 0;\n      if (anchor) {\n        anchor.style.display = '';\n        anchor.classList.add('tb-ai-range__custom');\n        anchor.classList.toggle('tb-ai-range__custom--active', custom);\n        if (anchor.parentElement !== control || control.lastElementChild !== anchor) { control.appendChild(anchor); }\n      }\n      var key = options.join(',') + '|' + active;\n      if (control.getAttribute('data-key') === key) { return; }\n      control.setAttribute('data-key', key);\n      control.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n      options.forEach(function (key) {\n        var button = document.createElement('button');\n        button.type = 'button';\n        button.className = 'tb-ai-range__btn' + (key === active ? ' tb-ai-range__btn--active' : '');\n        button.setAttribute('data-range', key);\n        button.textContent = label(key);\n        control.insertBefore(button, anchor && anchor.parentElement === control ? anchor : null);\n      });\n    };\n    var follow = function (marker, members) {\n      members.forEach(remember);\n      var leader = JSON.stringify(members[0].widget.config.timewindow || {});\n      if (marker.tbAiLeader !== undefined && marker.tbAiLeader !== leader) {\n        members.slice(1).forEach(function (widget) {\n          var tw = JSON.parse(leader);\n          var own = widget.tbAiOwn.aggregation;\n          ownParams(widget, tw);\n          if (own) {\n            tw.aggregation = clone(own);\n            var window = tw.selectedTab === 1 ? tw.history : tw.realtime;\n            if (window && own.type && own.type !== 'NONE') {\n              window.interval = customBucket(widget, tw);\n            }\n          }\n          widget.widget.config.timewindow = tw;\n          widget.onTimewindowChanged(tw);\n        });\n      }\n      marker.tbAiLeader = leader;\n    };\n    var windowFor = function (key) {\n      var tw = { aggregation: { type: 'NONE', limit: 50000 } };\n      if (!QUICK[key]) {\n        tw.selectedTab = 0;\n        tw.realtime = { realtimeType: 0, timewindowMs: Number(key) };\n      } else if (key.indexOf('CURRENT_') === 0) {\n        tw.selectedTab = 0;\n        tw.realtime = { realtimeType: 1, quickInterval: key };\n      } else {\n        tw.selectedTab = 1;\n        tw.history = { historyType: 2, quickInterval: key };\n      }\n      return tw;\n    };\n    var windowOf = function (tw) {\n      var pick = function (source, names) {\n        var picked = {};\n        names.forEach(function (name) { if (source && source[name] !== undefined) { picked[name] = clone(source[name]); } });\n        return picked;\n      };\n      var copy = { selectedTab: tw.selectedTab || 0, aggregation: { type: 'NONE', limit: 50000 } };\n      if (copy.selectedTab === 1) {\n        copy.history = pick(tw.history, ['historyType', 'timewindowMs', 'quickInterval', 'fixedTimewindow']);\n      } else {\n        copy.realtime = pick(tw.realtime, ['realtimeType', 'timewindowMs', 'quickInterval']);\n      }\n      return copy;\n    };\n    var notify = function (watcher, tw) {\n      var key = JSON.stringify(tw);\n      if (watcher.last === key) { return; }\n      watcher.last = key;\n      try { watcher.callback(JSON.parse(key)); } catch (error) { console.error(error); }\n    };\n    var renderOwn = function (watcher) {\n      document.querySelectorAll('[data-tb-ai-time-range-own]').forEach(function (control) {\n        if (control.getAttribute('data-tb-ai-time-range-own') !== watcher.own) { return; }\n        control.classList.add('tb-ai-range');\n        control.tbAiOwnWatcher = watcher;\n        var key = watcher.options.join(',') + '|' + watcher.active;\n        if (control.getAttribute('data-key') === key) { return; }\n        control.setAttribute('data-key', key);\n        control.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n        watcher.options.forEach(function (option) {\n          var button = document.createElement('button');\n          button.type = 'button';\n          button.className = 'tb-ai-range__btn' + (option === watcher.active ? ' tb-ai-range__btn--active' : '');\n          button.setAttribute('data-range', option);\n          button.textContent = label(option);\n          control.appendChild(button);\n        });\n      });\n    };\n    var followEmbedded = function (watcher) {\n      var embeds = Array.prototype.filter.call(document.querySelectorAll('tb-dashboard-state'), function (embed) {\n        return embed.getAttribute('stateId') === watcher.stateId;\n      });\n      if (!embeds.length) { return; }\n      var members = widgets().filter(function (widget) {\n        var config = widget.widget.config || {};\n        var element = widget.elementRef.nativeElement;\n        return config.useDashboardTimewindow === false && config.timewindow && element && element.isConnected\n            && embeds.some(function (embed) { return embed.contains(element); });\n      });\n      if (members.length) { notify(watcher, windowOf(members[0].widget.config.timewindow)); }\n    };\n    api.watch = function (ctx, stateId, callback) {\n      var watcher = { ctx: ctx, stateId: stateId, callback: callback };\n      api.watchers.push(watcher);\n      notify(watcher, windowFor('604800000'));\n      api.schedule();\n      return watcher;\n    };\n    api.own = function (ctx, name, options, active, callback) {\n      var keys = (options || []).map(String).filter(function (key) { return QUICK[key] || Number(key) > 0; });\n      var watcher = { ctx: ctx, own: name, options: keys, active: String(active || keys[0]), callback: callback };\n      api.watchers.push(watcher);\n      notify(watcher, windowFor(watcher.active));\n      api.schedule();\n      return watcher;\n    };\n    var shared = function (ranged) {\n      var groups = [];\n      document.querySelectorAll('[data-tb-ai-time-range]').forEach(function (marker) {\n        var stateId = marker.getAttribute('data-tb-ai-time-range');\n        var embeds = Array.prototype.filter.call(document.querySelectorAll('tb-dashboard-state'), function (embed) {\n          return embed.getAttribute('stateId') === stateId;\n        });\n        var members = ranged.filter(function (widget) {\n          var element = widget.elementRef.nativeElement;\n          return embeds.some(function (embed) { return embed.contains(element); });\n        });\n        groups.push({ marker: marker, widgets: members });\n      });\n      return groups;\n    };\n    api.sync = function () {\n      api.timer = null;\n      document.querySelectorAll('.tb-ai-range--widget').forEach(function (control) {\n        if (!control.querySelector('tb-timewindow')) { control.remove(); }\n      });\n      api.watchers.forEach(function (watcher) { if (watcher.own) { renderOwn(watcher); } });\n      if (!rootView()) { return; }\n      var ranged = widgets().filter(function (widget) {\n        var element = widget.elementRef.nativeElement;\n        return ranges(widget) && element && element.isConnected;\n      });\n      var grouped = [];\n      shared(ranged).forEach(function (group) {\n        var marker = group.marker;\n        if (!group.widgets.length) {\n          marker.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n          marker.removeAttribute('data-key');\n          return;\n        }\n        var options = [];\n        group.widgets.forEach(function (widget) {\n          grouped.push(widget);\n          ranges(widget).forEach(function (key) { if (options.indexOf(key) < 0) { options.push(key); } });\n        });\n        options.sort(order);\n        group.widgets.slice(1).forEach(function (widget) {\n          var anchor = anchorOf(widget);\n          if (anchor) { hide(anchor); }\n        });\n        marker.classList.add('tb-ai-range');\n        follow(marker, group.widgets);\n        render(marker, group.widgets, options, anchorOf(group.widgets[0]));\n      });\n      ranged.forEach(function (widget) {\n        remember(widget);\n        if (grouped.indexOf(widget) >= 0) { return; }\n        var anchor = anchorOf(widget);\n        if (!anchor) { return; }\n        var control = anchor.parentElement;\n        if (!control || !control.classList.contains('tb-ai-range--widget')) {\n          control = document.createElement('div');\n          control.className = 'tb-ai-range tb-ai-range--widget';\n          anchor.insertAdjacentElement('beforebegin', control);\n        }\n        render(control, [widget], ranges(widget), anchor);\n      });\n      api.watchers.forEach(function (watcher) { if (watcher.stateId) { followEmbedded(watcher); } });\n    };\n    api.schedule = function () {\n      if (!api.timer) { api.timer = setTimeout(api.sync, 120); }\n    };\n    document.addEventListener('click', function (event) {\n      if (event.target && event.target.closest && event.target.closest('.cdk-overlay-container')) {\n        setTimeout(api.schedule, 300);\n      }\n      var button = event.target && event.target.closest && event.target.closest('.tb-ai-range__btn');\n      var control = button && button.closest('.tb-ai-range');\n      if (control && control.tbAiOwnWatcher) {\n        event.stopPropagation();\n        var owner = control.tbAiOwnWatcher;\n        owner.active = button.getAttribute('data-range');\n        renderOwn(owner);\n        notify(owner, windowFor(owner.active));\n        return;\n      }\n      if (!control || !control.tbAiRangeWidgets) { return; }\n      event.stopPropagation();\n      var key = button.getAttribute('data-range');\n      control.tbAiRangeWidgets.forEach(function (widget) { apply(widget, key); });\n      if (control.hasAttribute('data-tb-ai-time-range')) {\n        control.tbAiLeader = JSON.stringify(control.tbAiRangeWidgets[0].widget.config.timewindow || {});\n      }\n      api.sync();\n    }, true);\n    new MutationObserver(function (mutations) {\n      for (var i = 0; i < mutations.length; i++) {\n        var added = mutations[i].addedNodes;\n        for (var j = 0; j < added.length; j++) {\n          var node = added[j];\n          if (node.nodeType === 1 && (node.tagName === 'TB-TIMEWINDOW' || node.querySelector('tb-timewindow')\n              || node.hasAttribute('data-tb-ai-time-range') || node.querySelector('[data-tb-ai-time-range]')\n              || node.hasAttribute('data-tb-ai-time-range-own') || node.querySelector('[data-tb-ai-time-range-own]')\n              || node.tagName === 'TB-DASHBOARD-STATE' || node.querySelector('tb-dashboard-state'))) {\n            api.schedule();\n            return;\n          }\n        }\n      }\n    }).observe(document.body, { childList: true, subtree: true });\n  }\n  api.contexts.push(ctx);\n  if (typeof ctx.registerDestroyCallback === 'function') {\n    ctx.registerDestroyCallback(function () {\n      var index = api.contexts.indexOf(ctx);\n      if (index >= 0) { api.contexts.splice(index, 1); }\n      api.watchers = api.watchers.filter(function (watcher) { return watcher.ctx !== ctx; });\n    });\n  }\n  api.schedule();\n})(ctx);\nthis.ctx = ctx;\nthis.totalChambers = 0;\nthis.offlineChambers = 0;\nthis.chambers = [];\nthis.controlChambers = [];\nthis.producteOptions = ['Farina i sucre', 'Llevat fresc', 'Mantega i nata', 'Massa en fermentació', 'Massa en fermentació en fred'];\nthis.periode = 10;\nconst rpcStateById = {};\nconst selectedProducteById = {};\nthis.confirmOpen = false;\nthis.rpcBusy = false;\nthis.rpcReply = '';\nthis.rpcError = false;\nlet gwEntityId = null;\nlet subChambersId = null;\nlet subGwId = null;\n\nconst ago = (ts) => {\n  if (!ts) return '—';\n  const m = Math.round((Date.now() - ts) / 60000);\n  return m < 1 ? 'ara mateix' : m < 60 ? 'fa ' + m + ' min' : m < 1440 ? 'fa ' + Math.round(m / 60) + ' h' : 'fa ' + Math.round(m / 1440) + ' d';\n};\n\nconst refreshAgo = () => {\n  this.chambers = this.chambers.map((c) => Object.assign({}, c, { agoText: ago(c.lastTs) }));\n  ctx.detectChanges();\n};\nconst timer = setInterval(refreshAgo, 60000);\n\nctx.subscriptionApi.createSubscription({\n  type: 'latest',\n  datasources: [{\n    type: 'entity',\n    entityAliasId: ctx.aliasController.getEntityAliasId('Cambres'),\n    dataKeys: [\n      { type: 'attribute', name: 'active', settings: {} },\n      { type: 'attribute', name: 'inactivityTimeout', settings: {} },\n      { type: 'attribute', name: 'rol', settings: {} },\n      { type: 'attribute', name: 'nom', settings: {} },\n      { type: 'attribute', name: 'producte', settings: {} },\n      { type: 'attribute', name: 'transmissio', settings: {} },\n      { type: 'attribute', name: 't_min_vigent', settings: {} },\n      { type: 'attribute', name: 't_max_vigent', settings: {} },\n      { type: 'attribute', name: 'h_min_vigent', settings: {} },\n      { type: 'attribute', name: 'h_max_vigent', settings: {} }\n    ]\n  }],\n  callbacks: {\n    onDataUpdated: (sub) => {\n      const byId = {};\n      for (const e of sub.data || []) {\n        const ds = e.datasource;\n        const row = byId[ds.entityId] || (byId[ds.entityId] = { entityId: ds.entityId, entityType: ds.entityType, name: ds.entityName, active: null, lastTs: null });\n        const last = e.data && e.data.length ? e.data[e.data.length - 1] : null;\n        if (last) {\n          row[e.dataKey.name] = last[1];\n          if (!row.lastTs || last[0] > row.lastTs) row.lastTs = last[0];\n        }\n      }\n      const list = Object.values(byId).map((r) => {\n        const isOffline = r.active === false || r.active === 'false';\n        const isOnline = r.active === true || r.active === 'true';\n        return {\n          entityId: r.entityId,\n          entityType: r.entityType,\n          name: r.name,\n          isOffline,\n          isOnline,\n          statusLabel: isOffline ? 'Sense dades' : isOnline ? 'Connectat' : 'Desconegut',\n          lastTs: r.lastTs,\n          agoText: ago(r.lastTs),\n          fullDate: r.lastTs ? new Date(r.lastTs).toLocaleString() : ''\n        };\n      });\n      this.chambers = list;\n      this.totalChambers = list.length;\n      this.offlineChambers = list.filter((c) => c.isOffline).length;\n      this.controlChambers = Object.values(byId)\n        .sort((a, b) => a.name.localeCompare(b.name))\n        .map((r) => {\n          const st = rpcStateById[r.entityId] || {};\n          const defaultProd = this.producteOptions.includes(r.producte) ? r.producte : this.producteOptions[0];\n          if (!selectedProducteById[r.entityId]) {\n            selectedProducteById[r.entityId] = defaultProd;\n          }\n          const tRange = (r.t_min_vigent != null && r.t_max_vigent != null) ? (r.t_min_vigent + '–' + r.t_max_vigent + ' °C') : '–';\n          const hRange = (r.h_min_vigent != null && r.h_max_vigent != null) ? (r.h_min_vigent + '–' + r.h_max_vigent + ' %') : '–';\n          return {\n            entityId: r.entityId,\n            name: r.name,\n            displayName: r.nom || r.name,\n            transmissio: r.transmissio === true || r.transmissio === 'true',\n            selectedProducte: selectedProducteById[r.entityId],\n            limitsText: 'T ' + tRange + ' · H ' + hRange,\n            busy: !!st.busy,\n            replyOk: !!st.ok,\n            replyText: st.text || ''\n          };\n        });\n      ctx.detectChanges();\n    }\n  }\n}, true).subscribe((sub) => { subChambersId = sub.id; });\n\nctx.subscriptionApi.createSubscription({\n  type: 'latest',\n  datasources: [{\n    type: 'entity',\n    entityAliasId: ctx.aliasController.getEntityAliasId('Node 1 (Passarel·la)'),\n    dataKeys: [\n      { type: 'attribute', name: 'active', settings: {} }\n    ]\n  }],\n  callbacks: {\n    onDataUpdated: (sub) => {\n      for (const e of sub.data || []) {\n        if (e.datasource && e.datasource.entityId) {\n          gwEntityId = e.datasource.entityId;\n        }\n      }\n      ctx.detectChanges();\n    }\n  }\n}, true).subscribe((sub) => { subGwId = sub.id; });\n\nthis.openChamber = (c) => {\n  ctx.stateController.openState('detall_de_cambra', {\n    entityId: { entityType: c.entityType, id: c.entityId },\n    entityName: c.name\n  });\n};\n\nthis.onPeriodeInput = (val) => {\n  const n = Math.round(Number(val));\n  if (!isNaN(n)) {\n    this.periode = Math.min(60, Math.max(2, n));\n    ctx.detectChanges();\n  }\n};\n\nthis.askConfirm = () => {\n  this.confirmOpen = true;\n  ctx.detectChanges();\n};\n\nthis.cancelConfirm = () => {\n  this.confirmOpen = false;\n  ctx.detectChanges();\n};\n\nthis.sendPeriode = () => {\n  this.confirmOpen = false;\n  if (!gwEntityId || this.rpcBusy) return;\n  this.rpcBusy = true;\n  this.rpcReply = '';\n  this.rpcError = false;\n  ctx.detectChanges();\n  ctx.http.post('/api/rpc/twoway/' + gwEntityId, { method: 'setPeriode', params: { periode: this.periode }, timeout: 35000 }).subscribe({\n    next: (res) => {\n      const ok = !!(res && res.ok === true);\n      this.rpcError = !ok;\n      this.rpcReply = ok ? 'Aplicat' : (res && res.error ? String(res.error) : 'Error en aplicar el període.');\n      this.rpcBusy = false;\n      ctx.detectChanges();\n    },\n    error: () => {\n      this.rpcError = true;\n      this.rpcReply = 'No s\\'ha pogut contactar amb la passarel·la.';\n      this.rpcBusy = false;\n      ctx.detectChanges();\n    }\n  });\n};\n\nconst sendChamberRpc = (c, method, params, onOk) => {\n  const st = rpcStateById[c.entityId] || (rpcStateById[c.entityId] = {});\n  if (st.busy) return;\n  st.busy = true;\n  st.text = '';\n  this.controlChambers = this.controlChambers.map((row) => row.entityId === c.entityId ? Object.assign({}, row, { busy: true, replyText: '' }) : row);\n  ctx.detectChanges();\n  ctx.http.post('/api/rpc/twoway/' + c.entityId, { method, params, timeout: 35000 }).subscribe({\n    next: (res) => {\n      const ok = !!(res && res.ok === true);\n      st.busy = false;\n      st.ok = ok;\n      st.text = ok ? 'Aplicat' : (res && res.error ? String(res.error) : 'Error en l\\'operació.');\n      if (ok && onOk) onOk();\n      this.controlChambers = this.controlChambers.map((row) => row.entityId === c.entityId ? Object.assign({}, row, { busy: false, replyOk: st.ok, replyText: st.text }) : row);\n      ctx.detectChanges();\n    },\n    error: () => {\n      st.busy = false;\n      st.ok = false;\n      st.text = 'No s\\'ha pogut contactar amb la cambra.';\n      this.controlChambers = this.controlChambers.map((row) => row.entityId === c.entityId ? Object.assign({}, row, { busy: false, replyOk: false, replyText: st.text }) : row);\n      ctx.detectChanges();\n    }\n  });\n};\n\nthis.toggleTransmissio = (c, checked) => {\n  const nextVal = !!checked;\n  sendChamberRpc(c, 'setTransmissio', { transmissio: nextVal }, () => {\n    this.controlChambers = this.controlChambers.map((row) => row.entityId === c.entityId ? Object.assign({}, row, { transmissio: nextVal }) : row);\n  });\n};\n\nthis.onProducteSelect = (c, val) => {\n  selectedProducteById[c.entityId] = val;\n  this.controlChambers = this.controlChambers.map((row) => row.entityId === c.entityId ? Object.assign({}, row, { selectedProducte: val }) : row);\n  ctx.detectChanges();\n};\n\nthis.applyProducte = (c) => {\n  const prod = selectedProducteById[c.entityId] || c.selectedProducte;\n  sendChamberRpc(c, 'setProducte', { producte: prod });\n};\n\n\n\nctx.registerDestroyCallback(() => {\n  clearInterval(timer);\n  if (subChambersId) ctx.subscriptionApi.removeSubscription(subChambersId);\n  if (subGwId) ctx.subscriptionApi.removeSubscription(subGwId);\n});",
+                  "resources": []
+                },
+                "actions": {}
+              },
+              "outerMargin": true,
+              "margin": 10
+            }
+          }
+        }
+      },
+      "taula_de_cambres": {
+        "name": "Taula de cambres",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "0b82ef1d-c953-4a2b-b7d3-41ce361c4835": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 0,
+                "col": 0,
+                "mobileHeight": 7
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "rgba(0,0,0,0)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": false,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            }
+          }
+        }
+      },
+      "alarmes_actives": {
+        "name": "Alarmes actives",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "7fd95d26-4c35-4c03-864c-47790860f705": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 0,
+                "col": 0,
+                "mobileHeight": 7
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "rgba(0,0,0,0)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": false,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            }
+          }
+        }
+      },
+      "fora_avui": {
+        "name": "Fora avui",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "fab00c70-41da-4505-94e9-2da36ce1d9c1": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 0,
+                "col": 0,
+                "mobileHeight": 6
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "rgba(0,0,0,0)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": false,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            }
+          }
+        }
+      },
+      "fora_aquesta_setmana": {
+        "name": "Fora aquesta setmana",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "2281510a-c1c1-42ed-bfff-f6b592eac41f": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 0,
+                "col": 0,
+                "mobileHeight": 6
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "rgba(0,0,0,0)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": false,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            }
+          }
+        }
+      },
+      "gr_fics_6h": {
+        "name": "Gràfics 6h",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "710adef6-9b0c-4965-a50c-5fdadeef82dd": {
+                "sizeX": 8,
+                "sizeY": 8,
+                "row": 0,
+                "col": 0,
+                "mobileHeight": 6
+              },
+              "73e86ec4-b518-4e5f-84fc-9fc9ea978ab5": {
+                "sizeX": 8,
+                "sizeY": 8,
+                "row": 0,
+                "col": 8,
+                "mobileHeight": 6
+              },
+              "a72225c9-6f5f-42e1-b472-832802c66253": {
+                "sizeX": 8,
+                "sizeY": 8,
+                "row": 0,
+                "col": 16,
+                "mobileHeight": 6
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "rgba(0,0,0,0)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": false,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            },
+            "breakpoints": {
+              "md": {
+                "gridSettings": {
+                  "layoutType": "default",
+                  "backgroundColor": "rgba(0,0,0,0)",
+                  "columns": 24,
+                  "margin": 10,
+                  "outerMargin": false,
+                  "backgroundSizeMode": "100%",
+                  "autoFillHeight": false,
+                  "mobileAutoFillHeight": false,
+                  "mobileRowHeight": 70,
+                  "viewFormat": "list",
+                  "rowHeight": 70
+                },
+                "widgets": {
+                  "710adef6-9b0c-4965-a50c-5fdadeef82dd": {
+                    "sizeX": 8,
+                    "sizeY": 8,
+                    "row": 0,
+                    "col": 0,
+                    "mobileHeight": 6,
+                    "mobileOrder": 0
+                  },
+                  "73e86ec4-b518-4e5f-84fc-9fc9ea978ab5": {
+                    "sizeX": 8,
+                    "sizeY": 8,
+                    "row": 0,
+                    "col": 8,
+                    "mobileHeight": 6,
+                    "mobileOrder": 1
+                  },
+                  "a72225c9-6f5f-42e1-b472-832802c66253": {
+                    "sizeX": 8,
+                    "sizeY": 8,
+                    "row": 0,
+                    "col": 16,
+                    "mobileHeight": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "detall_de_cambra": {
+        "name": "Detall de cambra",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {},
+            "gridSettings": {
+              "layoutType": "html",
+              "htmlPageConfig": {
+                "settings": {
+                  "type": "ANGULAR",
+                  "html": "<div class=\"detall\">\n  <header class=\"detall__head\">\n    <div class=\"detall__left\">\n      <button type=\"button\" class=\"back-btn\" (click)=\"goBack()\">\n        <tb-icon>arrow_back</tb-icon>\n        <span>Tornar</span>\n      </button>\n      <div class=\"detall__title-wrap\">\n        <h1 class=\"detall__name\">{{ name || '—' }}</h1>\n        @if (updatedText) {\n          <span class=\"detall__updated\" [attr.title]=\"updatedTitle\">Actualitzat {{ updatedText }}</span>\n        }\n      </div>\n    </div>\n    <div class=\"detall__badges\">\n      @if (active === false) {\n        <span class=\"badge badge--off\">Offline</span>\n      } @else if (active === true) {\n        <span class=\"badge badge--ok\">Online</span>\n      }\n    </div>\n  </header>\n\n  <section class=\"controls\">\n    <h2 class=\"section-title\">Controls de la cambra</h2>\n    <div class=\"controls__grid\">\n      <div class=\"card\">\n        <div class=\"card__head\">\n          <span class=\"card__title\">Transmissió</span>\n        </div>\n        <p class=\"card__desc\">Activa o pausa l'enviament de dades de la cambra.</p>\n        <div class=\"card__row\">\n          <label class=\"switch\">\n            <input type=\"checkbox\" [checked]=\"transmissio\" [disabled]=\"busy || !entityId\" (change)=\"askTransmissio($any($event.target).checked)\">\n            <span class=\"switch__label\">{{ transmissio ? 'Activa' : 'Pausada' }}</span>\n          </label>\n        </div>\n        @if (transmissioReply) {\n          <div class=\"reply\">{{ transmissioReply }}</div>\n        }\n      </div>\n\n      <div class=\"card\">\n        <div class=\"card__head\">\n          <span class=\"card__title\">Producte</span>\n        </div>\n        <p class=\"card__desc\">Assigna el producte emmagatzemat per aplicar-ne els límits.</p>\n        <div class=\"card__row\">\n          <select class=\"select\" [disabled]=\"busy || !entityId\" (change)=\"selectedProducte = $any($event.target).value\">\n            @for (p of productes; track p) {\n              <option [value]=\"p\" [selected]=\"p === selectedProducte\">{{ p }}</option>\n            }\n          </select>\n          <button type=\"button\" class=\"btn btn--primary\" [disabled]=\"busy || !entityId\" (click)=\"askProducte()\">Aplicar producte</button>\n        </div>\n        @if (producteReply) {\n          <div class=\"reply\">{{ producteReply }}</div>\n        }\n      </div>\n\n      @if (name !== 'node1') {\n        <div class=\"card card--danger\">\n          <div class=\"card__head\">\n            <span class=\"card__title\">Baixa de la cambra</span>\n          </div>\n          <p class=\"card__desc\">Dona de baixa aquesta cambra del sistema actiu conservant-ne l'històric.</p>\n          <div class=\"card__row\">\n            <button type=\"button\" class=\"btn btn--danger\" [disabled]=\"busy || !entityId\" (click)=\"askBaixa()\">Donar de baixa</button>\n          </div>\n          @if (baixaReply) {\n            <div class=\"reply\">{{ baixaReply }}</div>\n          }\n        </div>\n      }\n    </div>\n  </section>\n\n  @if (confirmData) {\n    <div class=\"modal-backdrop\" (click)=\"cancelConfirm()\">\n      <div class=\"modal\" (click)=\"$event.stopPropagation()\">\n        <h3 class=\"modal__title\">{{ confirmData.title }}</h3>\n        <p class=\"modal__body\">{{ confirmData.message }}</p>\n        <div class=\"modal__actions\">\n          <button type=\"button\" class=\"btn btn--ghost\" (click)=\"cancelConfirm()\">Cancel·lar</button>\n          <button type=\"button\" [class]=\"confirmData.danger ? 'btn btn--danger' : 'btn btn--primary'\" (click)=\"runConfirmed()\">Confirmar</button>\n        </div>\n      </div>\n    </div>\n  }\n</div>",
+                  "css": "/* tb-ai-palette */ .detall { --canvas: var(--tb-ai-canvas, #F7F8FA); --surface: var(--tb-ai-surface, #FFFFFF); --text: var(--tb-ai-text, rgba(0,0,0,0.87)); --text-secondary: var(--tb-ai-text-secondary, rgba(0,0,0,0.54)); --border: var(--tb-ai-border, rgba(0,0,0,0.12)); --primary: var(--tb-ai-primary, var(--tb-primary-500, #00695C)); --on-primary: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)); --accent: var(--tb-ai-accent, var(--tb-accent-500, #FF5722)); }\ntb-icon {\n  width: 1em;\n  height: 1em;\n  min-width: 1em;\n  min-height: 1em;\n  font-size: 24px;\n  line-height: 1;\n}\n\n.detall {\n  --tb-ai-font: 'Inter',sans-serif;\n  --tb-ai-card-border: 1px solid var(--border);\n  --tb-ai-card-radius: 8px;\n  --tb-ai-card-shadow: none;\n  height: 100%;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 16px;\n  background: var(--canvas);\n  color: var(--text);\n  font-family: var(--tb-ai-font);\n  overflow-y: auto;\n}\n\n.detall__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding-bottom: 12px;\n  border-bottom: 1px solid var(--border);\n}\n\n.detall__left {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n}\n\n.back-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  border: 1px solid var(--border);\n  border-radius: 8px;\n  background: var(--surface);\n  color: var(--text);\n  font-size: 13px;\n  font-weight: 500;\n  cursor: pointer;\n}\n\n.back-btn tb-icon {\n  font-size: 18px;\n}\n\n.detall__title-wrap {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.detall__name {\n  margin: 0;\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.detall__updated {\n  font-size: 12px;\n  color: var(--text-secondary);\n}\n\n.detall__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.badge {\n  padding: 4px 10px;\n  border-radius: 999px;\n  font-size: 12px;\n  font-weight: 600; white-space: nowrap; flex: none;\n}\n\n.badge--ok {\n  color: #10B981;\n  background: color-mix(in srgb,#10B981 15%,transparent);\n}\n\n.badge--off {\n  color: var(--text-secondary);\n  background: color-mix(in srgb,var(--text-secondary) 12%,transparent);\n}\n\n.section-title {\n  margin: 0 0 12px 0;\n  font-size: 15px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.controls__grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));\n  gap: 16px;\n}\n\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 16px;\n  background: var(--surface);\n  border: var(--tb-ai-card-border);\n  border-radius: var(--tb-ai-card-radius);\n  box-shadow: var(--tb-ai-card-shadow);\n}\n\n.card--danger {\n  border-color: color-mix(in srgb,#EF4444 40%,var(--border));\n}\n\n.card__title {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.card__desc {\n  margin: 0;\n  font-size: 13px;\n  color: var(--text-secondary);\n}\n\n.card__row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 10px;\n}\n\n.switch {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  cursor: pointer;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.select {\n  flex: 1;\n  min-width: 160px;\n  padding: 8px 10px;\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  background: var(--canvas);\n  color: var(--text);\n  font-size: 13px;\n}\n\n.btn {\n  padding: 8px 14px;\n  border: none;\n  border-radius: 6px;\n  font-size: 13px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.btn:disabled {\n  opacity: .55;\n  cursor: default;\n}\n\n.btn--primary {\n  background: var(--primary);\n  color: var(--on-primary);\n}\n\n.btn--danger {\n  background: #EF4444;\n  color: #FFFFFF;\n}\n\n.btn--ghost {\n  background: transparent;\n  border: 1px solid var(--border);\n  color: var(--text);\n}\n\n.reply {\n  padding: 8px 10px;\n  border-radius: 6px;\n  background: color-mix(in srgb,var(--text) 6%,transparent);\n  font-size: 12px;\n  color: var(--text-secondary);\n}\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 16px;\n  z-index: 1000;\n}\n\n.modal {\n  width: 100%;\n  max-width: 420px;\n  padding: 20px;\n  border-radius: 10px;\n  background: var(--surface);\n  border: 1px solid var(--border);\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.modal__title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--text);\n}\n\n.modal__body {\n  margin: 0;\n  font-size: 14px;\n  color: var(--text-secondary);\n}\n\n.modal__actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n  margin-top: 4px;\n}\n\n.controls {\n  display: flex;\n  flex-direction: column;\n}\n\n.card__head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between; flex-wrap: wrap;\n}\n\n.switch__label {\n  color: var(--text);\n}\n\n/* tb-ai-whole-sections */\n.detall > * { flex-shrink: 0; }\n\n/* tb-ai-heading-lines */\n.detall__name { line-height: 1.2; }\n.section-title { line-height: 1.2; }\n.modal__title { line-height: 1.2; }",
+                  "js": "(function tbAiTimeRanges(ctx) {\n  var api = window.tbAiTimeRanges;\n  if (!api || api.version !== 8) {\n    if (api) { api.sync = api.schedule = function () {}; }\n    api = window.tbAiTimeRanges = { version: 8, contexts: [], watchers: [], timer: null };\n    var MAX_BUCKETS = 500;\n    var style = document.createElement('style');\n    style.textContent = [\n      '.tb-ai-range { display: inline-flex; align-items: center; flex: none; gap: 2px; padding: 3px; border-radius: 10px;',\n      '  max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: thin;',\n      '  text-transform: none; letter-spacing: normal;',\n      '  background: color-mix(in srgb, var(--tb-ai-text, rgba(0, 0, 0, 0.87)) 6%, transparent); }',\n      '.tb-ai-range__btn { min-width: 40px; padding: 3px 10px; border: none; border-radius: 7px; background: transparent;',\n      '  color: var(--tb-ai-text-secondary, rgba(0, 0, 0, 0.54)); font: inherit; font-size: 12px; font-weight: 500;',\n      '  line-height: 18px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }',\n      '.tb-ai-range__btn:hover { color: var(--tb-ai-text, rgba(0, 0, 0, 0.87)); }',\n      '.tb-ai-range__btn--active, .tb-ai-range__btn--active:hover { background: var(--tb-ai-primary, var(--tb-primary-500, #00695C));',\n      '  color: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)); }',\n      '.tb-ai-range > * { flex: none; }',\n      '.tb-ai-range--widget { margin-top: 6px; }',\n      '.tb-widget-title:has(.tb-ai-range--widget) { min-width: 0 !important; max-height: none !important; overflow: visible !important; }',\n      '.tb-ai-range__custom { display: inline-flex; align-items: center; min-width: 0; }',\n      '.tb-ai-range__custom .tb-timewindow { display: inline-flex !important; align-items: center; gap: 4px; margin: 0 !important;',\n      '  padding: 3px 10px !important; border-radius: 7px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;',\n      '  color: var(--tb-ai-text-secondary, rgba(0, 0, 0, 0.54)) !important; font-size: 12px !important; font-weight: 500 !important;',\n      '  line-height: 18px !important; }',\n      '.tb-ai-range__custom .tb-timewindow:hover { color: var(--tb-ai-text, rgba(0, 0, 0, 0.87)) !important; }',\n      '.tb-ai-range__custom tb-icon { font-size: 16px !important; width: 16px !important; height: 16px !important;',\n      '  min-width: 16px; line-height: 16px !important; color: inherit !important; }',\n      '.tb-ai-range__custom .tb-timewindow-label { font: inherit !important; color: inherit !important; max-width: 220px;',\n      '  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',\n      '.tb-ai-range__custom:not(.tb-ai-range__custom--active) .tb-timewindow-label { display: none !important; }',\n      '.tb-ai-range__custom:not(.tb-ai-range__custom--active) .tb-timewindow::after { content: \"Custom\"; }',\n      '.tb-ai-range__custom--active .tb-timewindow, .tb-ai-range__custom--active .tb-timewindow:hover {',\n      '  background: var(--tb-ai-primary, var(--tb-primary-500, #00695C));',\n      '  color: var(--tb-ai-on-primary, var(--tb-primary-contrast-500, #FFFFFF)) !important; }',\n      '[data-tb-ai-time-range]:empty, [data-tb-ai-time-range-own]:empty { display: none; }',\n      '*:has(> [data-tb-ai-time-range]:not(:empty)) { flex-wrap: wrap !important; row-gap: 8px; overflow-x: visible !important; }',\n      '*:has(> [data-tb-ai-time-range]:not(:empty)) > :not([data-tb-ai-time-range]) { min-width: 0; max-width: 100%;',\n      '  overflow-x: auto; scrollbar-width: thin; }'\n    ].join('\\n');\n    document.head.appendChild(style);\n    var QUICK = {\n      CURRENT_HOUR: ['This hour', 1], CURRENT_DAY: ['Today', 24], CURRENT_DAY_SO_FAR: ['Today', 24],\n      YESTERDAY: ['Yesterday', 24], DAY_BEFORE_YESTERDAY: ['Day before', 24], THIS_DAY_LAST_WEEK: ['Day last week', 24],\n      CURRENT_WEEK: ['This week', 168], CURRENT_WEEK_ISO: ['This week', 168],\n      CURRENT_WEEK_SO_FAR: ['Week to date', 168], CURRENT_WEEK_ISO_SO_FAR: ['Week to date', 168],\n      PREVIOUS_WEEK: ['Last week', 168], PREVIOUS_WEEK_ISO: ['Last week', 168],\n      CURRENT_MONTH: ['This month', 744], CURRENT_MONTH_SO_FAR: ['Month to date', 744], PREVIOUS_MONTH: ['Last month', 744],\n      CURRENT_QUARTER: ['This quarter', 2208], CURRENT_QUARTER_SO_FAR: ['Quarter to date', 2208], PREVIOUS_QUARTER: ['Last quarter', 2208],\n      CURRENT_HALF_YEAR: ['This half-year', 4392], CURRENT_HALF_YEAR_SO_FAR: ['Half-year to date', 4392], PREVIOUS_HALF_YEAR: ['Last half-year', 4392],\n      CURRENT_YEAR: ['This year', 8760], CURRENT_YEAR_SO_FAR: ['Year to date', 8760], PREVIOUS_YEAR: ['Last year', 8760]\n    };\n    var label = function (key) {\n      if (QUICK[key]) { return QUICK[key][0]; }\n      var ms = Number(key);\n      var minute = 60000, hour = 3600000, day = 86400000, year = 365 * day;\n      if (ms % year === 0) { return (ms / year) + 'y'; }\n      if (ms % day === 0 && ms > day) { return (ms / day) + 'd'; }\n      if (ms % hour === 0) { return (ms / hour) + 'h'; }\n      return Math.max(1, Math.round(ms / minute)) + 'm';\n    };\n    var spanMs = function (key) {\n      return QUICK[key] ? QUICK[key][1] * 3600000 : Number(key);\n    };\n    var order = function (a, b) {\n      var quickA = QUICK[a] ? 1 : 0, quickB = QUICK[b] ? 1 : 0;\n      if (quickA !== quickB) { return quickA - quickB; }\n      if (spanMs(a) !== spanMs(b)) { return spanMs(a) - spanMs(b); }\n      var pastA = quickA && a.indexOf('CURRENT_') !== 0 ? 1 : 0, pastB = quickB && b.indexOf('CURRENT_') !== 0 ? 1 : 0;\n      return pastA - pastB || (a < b ? -1 : a > b ? 1 : 0);\n    };\n    var rootView = function () {\n      for (var i = api.contexts.length - 1; i >= 0; i--) {\n        var context = api.contexts[i];\n        var ref = context.changeDetectorValue || context.containerChangeDetectorValue;\n        if (ref && ref._lView) { return ref._lView; }\n      }\n      return null;\n    };\n    var widgets = function () {\n      var found = [];\n      var seen = new Set();\n      var stack = [rootView()];\n      while (stack.length) {\n        var node = stack.pop();\n        if (!Array.isArray(node) || seen.has(node)) { continue; }\n        seen.add(node);\n        for (var i = 0; i < node.length; i++) {\n          var item = node[i];\n          if (Array.isArray(item)) {\n            stack.push(item);\n          } else if (item && typeof item.onTimewindowChanged === 'function' && item.widget && item.widgetContext\n              && item.elementRef && found.indexOf(item) < 0) {\n            found.push(item);\n          }\n        }\n      }\n      return found;\n    };\n    var ranges = function (widget) {\n      var config = widget.widget.config || {};\n      var tw = config.useDashboardTimewindow === false && config.timewindow;\n      if (!tw) { return null; }\n      var realtime = (tw.realtime && tw.realtime.advancedParams) || {};\n      var history = (tw.history && tw.history.advancedParams) || {};\n      var options = [];\n      var add = function (key) {\n        key = String(key);\n        if ((QUICK[key] || Number(key) > 0) && options.indexOf(key) < 0) { options.push(key); }\n      };\n      if (Array.isArray(config.tbAiTimeRanges) && config.tbAiTimeRanges.length) {\n        config.tbAiTimeRanges.forEach(add);\n      } else {\n        (realtime.allowedLastIntervals || []).forEach(add);\n        (realtime.allowedQuickIntervals || []).concat(history.allowedQuickIntervals || []).forEach(add);\n      }\n      options.sort(order);\n      return options.length > 1 ? options : null;\n    };\n    var current = function (widget) {\n      var tw = widget.widget.config.timewindow || {};\n      if (tw.selectedTab === 1) {\n        var history = tw.history || {};\n        return history.historyType === 2 ? history.quickInterval : 'custom';\n      }\n      var realtime = tw.realtime || {};\n      if (realtime.realtimeType === 1) { return realtime.quickInterval; }\n      return realtime.realtimeType === 0 || realtime.realtimeType === undefined ? String(realtime.timewindowMs) : 'custom';\n    };\n    var bucket = function (window, key, configName) {\n      var params = window.advancedParams || {};\n      var agg = params[configName] && params[configName][key];\n      return Math.max((agg && agg.defaultAggInterval) || 1000, Math.ceil(spanMs(key) / MAX_BUCKETS));\n    };\n    var clone = function (value) {\n      return value === undefined ? undefined : JSON.parse(JSON.stringify(value));\n    };\n    var remember = function (widget) {\n      if (!widget.tbAiOwn) {\n        var own = widget.widget.config.timewindow || {};\n        widget.tbAiOwn = { aggregation: clone(own.aggregation), window: clone(own.realtime), history: clone(own.history) };\n      }\n    };\n    var spanOf = function (tw) {\n      if (tw.selectedTab === 1) {\n        var history = tw.history || {};\n        if (history.historyType === 2) { return spanMs(history.quickInterval); }\n        if (history.historyType === 1 && history.fixedTimewindow) {\n          return history.fixedTimewindow.endTimeMs - history.fixedTimewindow.startTimeMs;\n        }\n        return history.timewindowMs || 0;\n      }\n      var realtime = tw.realtime || {};\n      return realtime.realtimeType === 1 ? spanMs(realtime.quickInterval) : realtime.timewindowMs || 0;\n    };\n    var ownParams = function (widget, tw) {\n      [['realtime', widget.tbAiOwn.window], ['history', widget.tbAiOwn.history]].forEach(function (pair) {\n        if (pair[1] && pair[1].advancedParams) {\n          tw[pair[0]] = Object.assign({}, tw[pair[0]], { advancedParams: clone(pair[1].advancedParams) });\n        }\n      });\n    };\n    var customBucket = function (widget, tw) {\n      var span = spanOf(tw);\n      var config = (((widget.tbAiOwn.window || {}).advancedParams) || {}).lastAggIntervalsConfig || {};\n      var keys = Object.keys(config).map(Number).filter(function (ms) { return ms > 0; }).sort(function (a, b) { return a - b; });\n      var preset = keys.filter(function (ms) { return ms >= span; })[0] || keys[keys.length - 1];\n      var bucket = preset ? config[String(preset)].defaultAggInterval : 0;\n      return Math.max(Math.min(bucket || 0, Math.floor(span / 2)), Math.ceil(span / MAX_BUCKETS), 1000);\n    };\n    var apply = function (widget, key) {\n      remember(widget);\n      var tw = JSON.parse(JSON.stringify(widget.widget.config.timewindow || {}));\n      if (widget.tbAiOwn.aggregation) { tw.aggregation = clone(widget.tbAiOwn.aggregation); }\n      ownParams(widget, tw);\n      if (!QUICK[key]) {\n        tw.selectedTab = 0;\n        tw.realtime = Object.assign({}, tw.realtime, { realtimeType: 0, timewindowMs: Number(key) });\n        tw.realtime.interval = bucket(tw.realtime, key, 'lastAggIntervalsConfig');\n      } else if (key.indexOf('CURRENT_') === 0) {\n        tw.selectedTab = 0;\n        tw.realtime = Object.assign({}, tw.realtime, { realtimeType: 1, quickInterval: key });\n        tw.realtime.interval = bucket(tw.realtime, key, 'quickAggIntervalsConfig');\n      } else {\n        tw.selectedTab = 1;\n        tw.history = Object.assign({}, tw.history, { historyType: 2, quickInterval: key });\n        tw.history.interval = bucket(tw.history, key, 'quickAggIntervalsConfig');\n      }\n      widget.widget.config.timewindow = tw;\n      widget.onTimewindowChanged(tw);\n    };\n    var anchorOf = function (widget) {\n      if (widget.tbAiAnchor && widget.tbAiAnchor.isConnected) { return widget.tbAiAnchor; }\n      var element = widget.elementRef.nativeElement;\n      var container = element.closest('tb-widget-container') || element.parentElement;\n      widget.tbAiAnchor = container && container.querySelector('tb-timewindow');\n      return widget.tbAiAnchor;\n    };\n    var hide = function (anchor) {\n      var control = anchor.parentElement;\n      if (control && control.classList.contains('tb-ai-range')) {\n        control.insertAdjacentElement('beforebegin', anchor);\n        if (control.classList.contains('tb-ai-range--widget')) { control.remove(); }\n      }\n      anchor.classList.remove('tb-ai-range__custom', 'tb-ai-range__custom--active');\n      anchor.style.display = 'none';\n    };\n    var render = function (control, targets, options, anchor) {\n      control.tbAiRangeWidgets = targets;\n      var active = current(targets[0]);\n      var custom = options.indexOf(active) < 0;\n      if (anchor) {\n        anchor.style.display = '';\n        anchor.classList.add('tb-ai-range__custom');\n        anchor.classList.toggle('tb-ai-range__custom--active', custom);\n        if (anchor.parentElement !== control || control.lastElementChild !== anchor) { control.appendChild(anchor); }\n      }\n      var key = options.join(',') + '|' + active;\n      if (control.getAttribute('data-key') === key) { return; }\n      control.setAttribute('data-key', key);\n      control.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n      options.forEach(function (key) {\n        var button = document.createElement('button');\n        button.type = 'button';\n        button.className = 'tb-ai-range__btn' + (key === active ? ' tb-ai-range__btn--active' : '');\n        button.setAttribute('data-range', key);\n        button.textContent = label(key);\n        control.insertBefore(button, anchor && anchor.parentElement === control ? anchor : null);\n      });\n    };\n    var follow = function (marker, members) {\n      members.forEach(remember);\n      var leader = JSON.stringify(members[0].widget.config.timewindow || {});\n      if (marker.tbAiLeader !== undefined && marker.tbAiLeader !== leader) {\n        members.slice(1).forEach(function (widget) {\n          var tw = JSON.parse(leader);\n          var own = widget.tbAiOwn.aggregation;\n          ownParams(widget, tw);\n          if (own) {\n            tw.aggregation = clone(own);\n            var window = tw.selectedTab === 1 ? tw.history : tw.realtime;\n            if (window && own.type && own.type !== 'NONE') {\n              window.interval = customBucket(widget, tw);\n            }\n          }\n          widget.widget.config.timewindow = tw;\n          widget.onTimewindowChanged(tw);\n        });\n      }\n      marker.tbAiLeader = leader;\n    };\n    var windowFor = function (key) {\n      var tw = { aggregation: { type: 'NONE', limit: 50000 } };\n      if (!QUICK[key]) {\n        tw.selectedTab = 0;\n        tw.realtime = { realtimeType: 0, timewindowMs: Number(key) };\n      } else if (key.indexOf('CURRENT_') === 0) {\n        tw.selectedTab = 0;\n        tw.realtime = { realtimeType: 1, quickInterval: key };\n      } else {\n        tw.selectedTab = 1;\n        tw.history = { historyType: 2, quickInterval: key };\n      }\n      return tw;\n    };\n    var windowOf = function (tw) {\n      var pick = function (source, names) {\n        var picked = {};\n        names.forEach(function (name) { if (source && source[name] !== undefined) { picked[name] = clone(source[name]); } });\n        return picked;\n      };\n      var copy = { selectedTab: tw.selectedTab || 0, aggregation: { type: 'NONE', limit: 50000 } };\n      if (copy.selectedTab === 1) {\n        copy.history = pick(tw.history, ['historyType', 'timewindowMs', 'quickInterval', 'fixedTimewindow']);\n      } else {\n        copy.realtime = pick(tw.realtime, ['realtimeType', 'timewindowMs', 'quickInterval']);\n      }\n      return copy;\n    };\n    var notify = function (watcher, tw) {\n      var key = JSON.stringify(tw);\n      if (watcher.last === key) { return; }\n      watcher.last = key;\n      try { watcher.callback(JSON.parse(key)); } catch (error) { console.error(error); }\n    };\n    var renderOwn = function (watcher) {\n      document.querySelectorAll('[data-tb-ai-time-range-own]').forEach(function (control) {\n        if (control.getAttribute('data-tb-ai-time-range-own') !== watcher.own) { return; }\n        control.classList.add('tb-ai-range');\n        control.tbAiOwnWatcher = watcher;\n        var key = watcher.options.join(',') + '|' + watcher.active;\n        if (control.getAttribute('data-key') === key) { return; }\n        control.setAttribute('data-key', key);\n        control.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n        watcher.options.forEach(function (option) {\n          var button = document.createElement('button');\n          button.type = 'button';\n          button.className = 'tb-ai-range__btn' + (option === watcher.active ? ' tb-ai-range__btn--active' : '');\n          button.setAttribute('data-range', option);\n          button.textContent = label(option);\n          control.appendChild(button);\n        });\n      });\n    };\n    var followEmbedded = function (watcher) {\n      var embeds = Array.prototype.filter.call(document.querySelectorAll('tb-dashboard-state'), function (embed) {\n        return embed.getAttribute('stateId') === watcher.stateId;\n      });\n      if (!embeds.length) { return; }\n      var members = widgets().filter(function (widget) {\n        var config = widget.widget.config || {};\n        var element = widget.elementRef.nativeElement;\n        return config.useDashboardTimewindow === false && config.timewindow && element && element.isConnected\n            && embeds.some(function (embed) { return embed.contains(element); });\n      });\n      if (members.length) { notify(watcher, windowOf(members[0].widget.config.timewindow)); }\n    };\n    api.watch = function (ctx, stateId, callback) {\n      var watcher = { ctx: ctx, stateId: stateId, callback: callback };\n      api.watchers.push(watcher);\n      notify(watcher, windowFor('604800000'));\n      api.schedule();\n      return watcher;\n    };\n    api.own = function (ctx, name, options, active, callback) {\n      var keys = (options || []).map(String).filter(function (key) { return QUICK[key] || Number(key) > 0; });\n      var watcher = { ctx: ctx, own: name, options: keys, active: String(active || keys[0]), callback: callback };\n      api.watchers.push(watcher);\n      notify(watcher, windowFor(watcher.active));\n      api.schedule();\n      return watcher;\n    };\n    var shared = function (ranged) {\n      var groups = [];\n      document.querySelectorAll('[data-tb-ai-time-range]').forEach(function (marker) {\n        var stateId = marker.getAttribute('data-tb-ai-time-range');\n        var embeds = Array.prototype.filter.call(document.querySelectorAll('tb-dashboard-state'), function (embed) {\n          return embed.getAttribute('stateId') === stateId;\n        });\n        var members = ranged.filter(function (widget) {\n          var element = widget.elementRef.nativeElement;\n          return embeds.some(function (embed) { return embed.contains(element); });\n        });\n        groups.push({ marker: marker, widgets: members });\n      });\n      return groups;\n    };\n    api.sync = function () {\n      api.timer = null;\n      document.querySelectorAll('.tb-ai-range--widget').forEach(function (control) {\n        if (!control.querySelector('tb-timewindow')) { control.remove(); }\n      });\n      api.watchers.forEach(function (watcher) { if (watcher.own) { renderOwn(watcher); } });\n      if (!rootView()) { return; }\n      var ranged = widgets().filter(function (widget) {\n        var element = widget.elementRef.nativeElement;\n        return ranges(widget) && element && element.isConnected;\n      });\n      var grouped = [];\n      shared(ranged).forEach(function (group) {\n        var marker = group.marker;\n        if (!group.widgets.length) {\n          marker.querySelectorAll('.tb-ai-range__btn').forEach(function (button) { button.remove(); });\n          marker.removeAttribute('data-key');\n          return;\n        }\n        var options = [];\n        group.widgets.forEach(function (widget) {\n          grouped.push(widget);\n          ranges(widget).forEach(function (key) { if (options.indexOf(key) < 0) { options.push(key); } });\n        });\n        options.sort(order);\n        group.widgets.slice(1).forEach(function (widget) {\n          var anchor = anchorOf(widget);\n          if (anchor) { hide(anchor); }\n        });\n        marker.classList.add('tb-ai-range');\n        follow(marker, group.widgets);\n        render(marker, group.widgets, options, anchorOf(group.widgets[0]));\n      });\n      ranged.forEach(function (widget) {\n        remember(widget);\n        if (grouped.indexOf(widget) >= 0) { return; }\n        var anchor = anchorOf(widget);\n        if (!anchor) { return; }\n        var control = anchor.parentElement;\n        if (!control || !control.classList.contains('tb-ai-range--widget')) {\n          control = document.createElement('div');\n          control.className = 'tb-ai-range tb-ai-range--widget';\n          anchor.insertAdjacentElement('beforebegin', control);\n        }\n        render(control, [widget], ranges(widget), anchor);\n      });\n      api.watchers.forEach(function (watcher) { if (watcher.stateId) { followEmbedded(watcher); } });\n    };\n    api.schedule = function () {\n      if (!api.timer) { api.timer = setTimeout(api.sync, 120); }\n    };\n    document.addEventListener('click', function (event) {\n      if (event.target && event.target.closest && event.target.closest('.cdk-overlay-container')) {\n        setTimeout(api.schedule, 300);\n      }\n      var button = event.target && event.target.closest && event.target.closest('.tb-ai-range__btn');\n      var control = button && button.closest('.tb-ai-range');\n      if (control && control.tbAiOwnWatcher) {\n        event.stopPropagation();\n        var owner = control.tbAiOwnWatcher;\n        owner.active = button.getAttribute('data-range');\n        renderOwn(owner);\n        notify(owner, windowFor(owner.active));\n        return;\n      }\n      if (!control || !control.tbAiRangeWidgets) { return; }\n      event.stopPropagation();\n      var key = button.getAttribute('data-range');\n      control.tbAiRangeWidgets.forEach(function (widget) { apply(widget, key); });\n      if (control.hasAttribute('data-tb-ai-time-range')) {\n        control.tbAiLeader = JSON.stringify(control.tbAiRangeWidgets[0].widget.config.timewindow || {});\n      }\n      api.sync();\n    }, true);\n    new MutationObserver(function (mutations) {\n      for (var i = 0; i < mutations.length; i++) {\n        var added = mutations[i].addedNodes;\n        for (var j = 0; j < added.length; j++) {\n          var node = added[j];\n          if (node.nodeType === 1 && (node.tagName === 'TB-TIMEWINDOW' || node.querySelector('tb-timewindow')\n              || node.hasAttribute('data-tb-ai-time-range') || node.querySelector('[data-tb-ai-time-range]')\n              || node.hasAttribute('data-tb-ai-time-range-own') || node.querySelector('[data-tb-ai-time-range-own]')\n              || node.tagName === 'TB-DASHBOARD-STATE' || node.querySelector('tb-dashboard-state'))) {\n            api.schedule();\n            return;\n          }\n        }\n      }\n    }).observe(document.body, { childList: true, subtree: true });\n  }\n  api.contexts.push(ctx);\n  if (typeof ctx.registerDestroyCallback === 'function') {\n    ctx.registerDestroyCallback(function () {\n      var index = api.contexts.indexOf(ctx);\n      if (index >= 0) { api.contexts.splice(index, 1); }\n      api.watchers = api.watchers.filter(function (watcher) { return watcher.ctx !== ctx; });\n    });\n  }\n  api.schedule();\n})(ctx);\nthis.ctx = ctx;\nthis.name = '';\nthis.entityId = null;\nthis.active = null;\nthis.updatedTs = null;\nthis.updatedText = '';\nthis.updatedTitle = '';\nthis.busy = false;\nthis.transmissio = true;\nthis.transmissioReply = '';\nthis.productes = ['Farina i sucre', 'Mantega i nata', 'Llevat fresc', 'Massa en fermentació', 'Massa en fermentació en fred'];\nthis.selectedProducte = this.productes[0];\nthis.producteReply = '';\nthis.baixaReply = '';\nthis.confirmData = null;\nconst ago = (ts) => {\n  if (!ts) return '';\n  const m = Math.round((Date.now() - ts) / 60000);\n  return m < 1 ? 'fa un moment' : m < 60 ? 'fa ' + m + ' min' : m < 1440 ? 'fa ' + Math.round(m / 60) + ' h' : 'fa ' + Math.round(m / 1440) + ' d';\n};\nconst refreshAgo = () => {\n  this.updatedText = ago(this.updatedTs);\n  this.updatedTitle = this.updatedTs ? new Date(this.updatedTs).toLocaleString() : '';\n};\nthis.goBack = () => {\n  ctx.stateController.navigatePrevState(Math.max(ctx.stateController.getStateIndex() - 1, 0));\n};\nconst sendRpc = (method, params, onOk, onErr) => {\n  if (!this.entityId || this.busy) return;\n  this.busy = true;\n  ctx.detectChanges();\n  ctx.http.post('/api/rpc/twoway/' + this.entityId, { method, params, timeout: 35000 }).subscribe({\n    next: (res) => { onOk(res); },\n    error: (e) => { onErr(e); this.busy = false; ctx.detectChanges(); },\n    complete: () => { this.busy = false; ctx.detectChanges(); }\n  });\n};\nthis.askTransmissio = (nextVal) => {\n  this.confirmData = {\n    title: 'Confirmar transmissió',\n    message: nextVal ? 'Vols activar la transmissió d\\'aquesta cambra?' : 'Vols pausar la transmissió d\\'aquesta cambra?',\n    danger: false,\n    action: () => {\n      sendRpc('setTransmissio', { transmissio: nextVal }, (res) => {\n        this.transmissio = nextVal;\n        this.transmissioReply = 'Resposta: ' + JSON.stringify(res);\n      }, () => {\n        this.transmissioReply = 'Error en enviar la comanda setTransmissio.';\n      });\n    }\n  };\n  ctx.detectChanges();\n};\nthis.askProducte = () => {\n  this.confirmData = {\n    title: 'Aplicar producte',\n    message: 'Vols aplicar el producte \"' + this.selectedProducte + '\"?',\n    danger: false,\n    action: () => {\n      sendRpc('setProducte', { producte: this.selectedProducte }, (res) => {\n        this.producteReply = 'Resposta: ' + JSON.stringify(res);\n      }, () => {\n        this.producteReply = 'Error en enviar la comanda setProducte.';\n      });\n    }\n  };\n  ctx.detectChanges();\n};\nthis.askBaixa = () => {\n  this.confirmData = {\n    title: 'Donar de baixa',\n    message: 'Segur que vols donar de baixa aquesta cambra? L\\'històric es conserva.',\n    danger: true,\n    action: () => {\n      sendRpc('baixa', {}, (res) => {\n        this.baixaReply = 'Resposta: ' + JSON.stringify(res);\n      }, () => {\n        this.baixaReply = 'Error en enviar la comanda baixa.';\n      });\n    }\n  };\n  ctx.detectChanges();\n};\nthis.cancelConfirm = () => {\n  this.confirmData = null;\n  ctx.detectChanges();\n};\nthis.runConfirmed = () => {\n  const act = this.confirmData && this.confirmData.action;\n  this.confirmData = null;\n  if (act) act();\n  ctx.detectChanges();\n};\nlet subId = null;\nctx.subscriptionApi.createSubscription({\n  type: 'latest',\n  datasources: [{\n    type: 'entity',\n    entityAliasId: ctx.aliasController.getEntityAliasId('Cambra seleccionada'),\n    dataKeys: [{ type: 'attribute', name: 'active', settings: {} }]\n  }],\n  callbacks: {\n    onDataUpdated: (sub) => {\n      for (const e of sub.data || []) {\n        this.entityId = e.datasource.entityId;\n        this.name = e.datasource.entityName;\n        const last = e.data && e.data.length ? e.data[e.data.length - 1] : null;\n        if (last) {\n          this.updatedTs = last[0];\n          this.active = last[1] === true || last[1] === 'true' ? true : (last[1] === false || last[1] === 'false' ? false : null);\n        }\n      }\n      refreshAgo();\n      ctx.detectChanges();\n    }\n  }\n}, true).subscribe((sub) => { subId = sub.id; });\nconst timer = setInterval(() => { refreshAgo(); ctx.detectChanges(); }, 60000);\nctx.registerDestroyCallback(() => {\n  clearInterval(timer);\n  if (subId) ctx.subscriptionApi.removeSubscription(subId);\n});",
+                  "resources": []
+                },
+                "actions": {}
+              },
+              "outerMargin": true,
+              "margin": 10
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "2acb2376-1190-4693-9b65-c2d35c36dbf4": {
+        "id": "2acb2376-1190-4693-9b65-c2d35c36dbf4",
+        "alias": "Cambres",
+        "filter": {
+          "resolveMultiple": true,
+          "deviceTypes": [
+            "cambra"
+          ],
+          "type": "deviceType"
+        }
+      },
+      "92173130-395b-4f59-90ea-9bffd6c39200": {
+        "id": "92173130-395b-4f59-90ea-9bffd6c39200",
+        "alias": "Node 1 (Passarel·la)",
+        "filter": {
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "2502ee00-f7e0-11f1-bdb8-215362b9c447"
+          },
+          "type": "singleEntity"
+        }
+      },
+      "4e0b1618-8991-415d-a524-20689df73eaa": {
+        "id": "4e0b1618-8991-415d-a524-20689df73eaa",
+        "alias": "Cambra seleccionada",
+        "filter": {
+          "resolveMultiple": false,
+          "defaultStateEntity": {
+            "entityType": "DEVICE",
+            "id": "250733c0-f7e0-11f1-bdb8-215362b9c447"
+          },
+          "type": "stateEntity"
+        }
+      }
+    },
+    "filters": {},
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": false,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "dashboardCss": "/* tb-ai-embeds:start */\n.tb-dashboard-page tb-dashboard-state div.tb-dashboard-page.mat-content,\n.tb-dashboard-page tb-dashboard-state .mat-drawer-container,\n.tb-dashboard-page tb-dashboard-state tb-dashboard-layout > div.mat-content,\n.tb-dashboard-page tb-dashboard-state tb-dashboard > div {\n    background-color: transparent !important;\n}\n\n.tb-dashboard-page tb-dashboard-state .tb-widget {\n    font-family: var(--tb-ai-font, inherit);\n    --mat-paginator-container-text-font: var(--tb-ai-font, Roboto, \"Helvetica Neue\", sans-serif);\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget {\n    border: var(--tb-ai-card-border, 1px solid var(--tb-ai-border, rgba(0,0,0,0.12))) !important;\n    border-radius: var(--tb-ai-card-radius, 8px) !important;\n    box-shadow: var(--tb-ai-card-shadow, none) !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget:not(:has(.widget-type-system-html_container, .tb-ai-title-bar)) {\n    padding: var(--tb-ai-card-padding, 16px) !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget > .tb-widget-header:has(> .tb-widget-title) {\n    align-items: flex-start !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget .tb-widget-title .title-row {\n    min-height: 32px;\n    align-items: center;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget > .tb-widget-header > .tb-widget-title {\n    padding: 0 !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget > .tb-widget-header > .tb-widget-actions {\n    margin-top: 0 !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-container > .tb-widget tb-dynamic-component div[class*=\"-panel\"]:not(div[class*=\"-panel\"] div) {\n    padding: 0 !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-title .title-row > .title {\n    font-family: var(--tb-ai-card-title-family, var(--tb-ai-font, inherit)) !important;\n    font-size: var(--tb-ai-card-title-size, 16px) !important;\n    font-weight: var(--tb-ai-card-title-weight, 500) !important;\n    line-height: var(--tb-ai-card-title-line-height, 24px) !important;\n    letter-spacing: var(--tb-ai-card-title-letter-spacing, normal) !important;\n    text-transform: var(--tb-ai-card-title-transform, none) !important;\n    color: var(--tb-ai-card-title-color, var(--tb-ai-text, rgba(0,0,0,0.87))) !important;\n}\n\n.tb-dashboard-page :not(.tb-ai-header-actions) > tb-dashboard-state .tb-widget-title .title-row > tb-icon {\n    color: var(--tb-ai-card-title-color, var(--tb-ai-text, rgba(0,0,0,0.87)));\n}\n\n.tb-dashboard-page tb-dashboard-state .tb-widget .mat-mdc-table {\n    --mat-table-header-headline-font: var(--tb-ai-table-font, var(--tb-ai-font, Roboto, \"Helvetica Neue\", sans-serif));\n    --mat-table-header-headline-color: var(--tb-ai-table-header-color, var(--tb-ai-text-secondary, rgba(0,0,0,0.54)));\n    --mat-table-header-headline-weight: var(--tb-ai-table-header-weight, 500);\n    --mat-table-row-item-label-text-font: var(--tb-ai-table-font, var(--tb-ai-font, Roboto, \"Helvetica Neue\", sans-serif));\n    --mat-table-row-item-label-text-color: var(--tb-ai-table-cell-color, var(--tb-ai-text, rgba(0,0,0,0.87)));\n    --mat-table-row-item-label-text-weight: var(--tb-ai-table-cell-weight, 400);\n    --mat-table-row-item-outline-color: var(--tb-ai-table-divider-color, var(--tb-ai-border, rgba(0,0,0,0.12)));\n}\n\n.tb-dashboard-page tb-dashboard-state .tb-widget .mat-mdc-table .mat-mdc-header-row .mat-mdc-header-cell {\n    font-size: var(--tb-ai-table-header-size, 12px);\n    letter-spacing: var(--tb-ai-table-header-letter-spacing, normal);\n    text-transform: var(--tb-ai-table-header-transform, none);\n}\n\n.tb-dashboard-page tb-dashboard-state .tb-widget .mat-mdc-table .mat-mdc-row .mat-mdc-cell {\n    font-size: var(--tb-ai-table-cell-size, 13px);\n}\n\n.tb-dashboard-page tb-dashboard-state.tb-ai-framed .tb-widget-container > .tb-widget {\n    border: none !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n}\n/* tb-ai-embeds:end */"
+    },
+    "additionalInfo": {
+      "aiGenerated": true,
+      "aiGeneratedBy": "AI Assistant",
+      "aiUpdated": true,
+      "aiUpdateTs": 1797782973088,
+      "aiUpdatedBy": [
+        "AI Assistant"
+      ]
+    }
+  },
+  "resources": [
+    {
+      "link": "/api/images/tenant/ai-dashboard-preview-30ec4e9b-a0cb-4ddd-86f3-2bddbf0a0f5b.svg",
+      "title": "Cambres de la fleca preview",
+      "type": "IMAGE",
+      "subType": "IMAGE",
+      "fileName": "ai-dashboard-preview-30ec4e9b-a0cb-4ddd-86f3-2bddbf0a0f5b.svg",
+      "publicResourceKey": "deoq51ncie0aJZiBByREbmJIdSiy0lGL",
+      "mediaType": "image/svg+xml",
+      "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDgwIDMyMCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzMjAiIGZpbGw9IiNGMkY0RjciLz48cmVjdCB4PSI4IiB5PSIxMC43IiB3aWR0aD0iMTMuMyIgaGVpZ2h0PSIxMy4zIiByeD0iMy4zIiBmaWxsPSIjREVFQ0VBIi8+PHJlY3QgeD0iMTEuNyIgeT0iMTQuMyIgd2lkdGg9IjYiIGhlaWdodD0iNiIgcng9IjEuMyIgZmlsbD0iIzAwNjk1QyIvPjxyZWN0IHg9IjI2LjciIHk9IjEyIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjUiIHJ4PSIyLjMiIGZpbGw9IiMzQjQ0NTIiLz48cmVjdCB4PSIyNi43IiB5PSIyMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzLjMiIHJ4PSIxLjciIGZpbGw9IiNDM0NCRDYiLz48cmVjdCB4PSI0NDAiIHk9IjEwLjciIHdpZHRoPSIzMiIgaGVpZ2h0PSIxNCIgcng9IjIuNyIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRTJFN0VFIiBzdHJva2Utd2lkdGg9IjEiLz48cmVjdCB4PSI0NDQiIHk9IjEzLjMiIHdpZHRoPSIxNi43IiBoZWlnaHQ9IjIuMyIgcng9IjEuMiIgZmlsbD0iI0MzQ0JENiIvPjxyZWN0IHg9IjQ2MC43IiB5PSIxOCIgd2lkdGg9IjcuMyIgaGVpZ2h0PSI0IiByeD0iMS4zIiBmaWxsPSIjM0I0NDUyIi8+PHJlY3QgeD0iNDA0IiB5PSIxMC43IiB3aWR0aD0iMzIiIGhlaWdodD0iMTQiIHJ4PSIyLjciIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UyRTdFRSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHJlY3QgeD0iNDA4IiB5PSIxMy4zIiB3aWR0aD0iMTYuNyIgaGVpZ2h0PSIyLjMiIHJ4PSIxLjIiIGZpbGw9IiNDM0NCRDYiLz48cmVjdCB4PSI0MjQuNyIgeT0iMTgiIHdpZHRoPSI3LjMiIGhlaWdodD0iNCIgcng9IjEuMyIgZmlsbD0iIzNCNDQ1MiIvPjxyZWN0IHg9IjM2OCIgeT0iMTAuNyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE0IiByeD0iMi43IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNFMkU3RUUiIHN0cm9rZS13aWR0aD0iMSIvPjxyZWN0IHg9IjM3MiIgeT0iMTMuMyIgd2lkdGg9IjE2LjciIGhlaWdodD0iMi4zIiByeD0iMS4yIiBmaWxsPSIjQzNDQkQ2Ii8+PHJlY3QgeD0iMzg4LjciIHk9IjE4IiB3aWR0aD0iNy4zIiBoZWlnaHQ9IjQiIHJ4PSIxLjMiIGZpbGw9IiMzQjQ0NTIiLz48cmVjdCB4PSI4IiB5PSIzNi43IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMS4zIiBmaWxsPSIjMDA2OTVDIi8+PHJlY3QgeD0iMTcuMyIgeT0iMzcuNyIgd2lkdGg9IjU2LjciIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMzQjQ0NTIiLz48cmVjdCB4PSI4IiB5PSI0OS4zIiB3aWR0aD0iMjI5LjMiIGhlaWdodD0iMjcwLjciIHJ4PSIzLjMiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UyRTdFRSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHJlY3QgeD0iMTguNyIgeT0iNjAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjQzNDQkQ2Ii8+PHJlY3QgeD0iMTguNyIgeT0iNzUuNyIgd2lkdGg9IjIwOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjQzNDQkQ2Ii8+PHJlY3QgeD0iMTguNyIgeT0iODguMiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSI4OC4yIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSI4OC4yIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjEwMC43IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjEwMC43IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIxMDAuNyIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIxMTMuMiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIxMTMuMiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMTEzLjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMTguNyIgeT0iMTI1LjciIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxMTIuMyIgeT0iMTI1LjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTg1LjEiIHk9IjEyNS43IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjEzOC4yIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjEzOC4yIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIxMzguMiIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIxNTAuNyIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIxNTAuNyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMTUwLjciIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMTguNyIgeT0iMTYzLjIiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxMTIuMyIgeT0iMTYzLjIiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTg1LjEiIHk9IjE2My4yIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjE3NS43IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjE3NS43IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIxNzUuNyIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIxODguMiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIxODguMiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMTg4LjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMTguNyIgeT0iMjAwLjciIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxMTIuMyIgeT0iMjAwLjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTg1LjEiIHk9IjIwMC43IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjIxMy4xIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjIxMy4xIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIyMTMuMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIyMjUuNiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIyMjUuNiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMjI1LjYiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMTguNyIgeT0iMjM4LjEiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxMTIuMyIgeT0iMjM4LjEiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTg1LjEiIHk9IjIzOC4xIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjI1MC42IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjI1MC42IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIyNTAuNiIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIyNjMuMSIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIyNjMuMSIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMjYzLjEiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMTguNyIgeT0iMjc1LjYiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxMTIuMyIgeT0iMjc1LjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTg1LjEiIHk9IjI3NS42IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0VGNDQ0NCIvPjxyZWN0IHg9IjE4LjciIHk9IjI4OC4xIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMTEyLjMiIHk9IjI4OC4xIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjE4NS4xIiB5PSIyODguMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIxOC43IiB5PSIzMDAuNiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjExMi4zIiB5PSIzMDAuNiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIxODUuMSIgeT0iMzAwLjYiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjMTRCOEE2Ii8+PHJlY3QgeD0iMjQyLjciIHk9IjQ5LjMiIHdpZHRoPSIyMjkuMyIgaGVpZ2h0PSIyNzAuNyIgcng9IjMuMyIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRTJFN0VFIiBzdHJva2Utd2lkdGg9IjEiLz48cmVjdCB4PSIyNTMuMyIgeT0iNjAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjQzNDQkQ2Ii8+PHJlY3QgeD0iMjUzLjMiIHk9Ijc1LjciIHdpZHRoPSIyMDgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0MzQ0JENiIvPjxyZWN0IHg9IjI1My4zIiB5PSI4OC4yIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9Ijg4LjIiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9Ijg4LjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjEwMC43IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjEwMC43IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIxMDAuNyIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMTEzLjIiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMTEzLjIiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjExMy4yIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjxyZWN0IHg9IjI1My4zIiB5PSIxMjUuNyIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjM0Ni45IiB5PSIxMjUuNyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSI0MTkuNyIgeT0iMTI1LjciIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjEzOC4yIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjEzOC4yIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIxMzguMiIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMTUwLjciIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMTUwLjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjE1MC43IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjxyZWN0IHg9IjI1My4zIiB5PSIxNjMuMiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjM0Ni45IiB5PSIxNjMuMiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSI0MTkuNyIgeT0iMTYzLjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjE3NS43IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjE3NS43IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIxNzUuNyIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMTg4LjIiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMTg4LjIiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjE4OC4yIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjxyZWN0IHg9IjI1My4zIiB5PSIyMDAuNyIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjM0Ni45IiB5PSIyMDAuNyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSI0MTkuNyIgeT0iMjAwLjciIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjIxMy4xIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjIxMy4xIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIyMTMuMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMjI1LjYiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMjI1LjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjIyNS42IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjxyZWN0IHg9IjI1My4zIiB5PSIyMzguMSIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjM0Ni45IiB5PSIyMzguMSIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSI0MTkuNyIgeT0iMjM4LjEiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjI1MC42IiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjI1MC42IiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIyNTAuNiIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMjYzLjEiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMjYzLjEiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjI2My4xIiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjxyZWN0IHg9IjI1My4zIiB5PSIyNzUuNiIgd2lkdGg9IjcyLjgiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjM0Ni45IiB5PSIyNzUuNiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSI0MTkuNyIgeT0iMjc1LjYiIHdpZHRoPSIyNSIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjUzLjMiIHk9IjI4OC4xIiB3aWR0aD0iNzIuOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iMzQ2LjkiIHk9IjI4OC4xIiB3aWR0aD0iNTIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0RFRTNFQSIvPjxyZWN0IHg9IjQxOS43IiB5PSIyODguMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiMxNEI4QTYiLz48cmVjdCB4PSIyNTMuMyIgeT0iMzAwLjYiIHdpZHRoPSI3Mi44IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNERUUzRUEiLz48cmVjdCB4PSIzNDYuOSIgeT0iMzAwLjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjREVFM0VBIi8+PHJlY3QgeD0iNDE5LjciIHk9IjMwMC42IiB3aWR0aD0iMjUiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzE0QjhBNiIvPjwvc3ZnPg==",
+      "public": true
+    }
+  ]
+}

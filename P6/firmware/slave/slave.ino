@@ -8,7 +8,7 @@
 #include "provisio.h"
 #include "ota.h"
 
-#define NODE      3  // 2..9
+#define NODE      2  // 2..9
 #define FW_VERSIO "0.2.2"
 #define DHT_PIN   6
 

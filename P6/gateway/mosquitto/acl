@@ -1,0 +1,24 @@
+# /etc/mosquitto/acl  (P6 cambres)
+user node1
+topic write cambres/+/telemetria
+topic write cambres/+/estat
+topic write cambres/+/config/ack
+topic write cambres/+/ota/estat
+topic write cambres/node1/diag
+topic write cambres/nous/hola
+topic read cambres/+/config/set
+topic read cambres/+/alarma
+topic read cambres/+/ota/oferta
+topic read cambres/node1/peers
+
+user nodered
+topic read cambres/#
+topic write cambres/+/config/set
+topic write cambres/+/alarma
+topic write cambres/+/ota/oferta
+topic write cambres/node1/peers
+topic write tb/gw/#
+topic read tb/gw/in/#
+
+user explorer
+topic read cambres/#

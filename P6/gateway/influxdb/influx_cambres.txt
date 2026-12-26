@@ -1,0 +1,6 @@
+# InfluxDB 1.x · base cambres (a la Raspberry, amb el client influx)
+influx -execute "CREATE DATABASE cambres WITH DURATION 7d NAME calenta"
+influx -execute "CREATE RETENTION POLICY freda ON cambres DURATION 365d REPLICATION 1"
+influx -execute "CREATE CONTINUOUS QUERY cq_1h ON cambres BEGIN SELECT mean(t) AS t_mitjana, min(t) AS t_min, max(t) AS t_max, mean(h) AS h_mitjana, max(h) AS h_max, integral(fora, 1m) AS minuts_fora INTO cambres.freda.ambient_1h FROM cambres.calenta.ambient GROUP BY time(1h), node END"
+influx -execute "SHOW RETENTION POLICIES ON cambres"
+influx -execute "SHOW CONTINUOUS QUERIES"
